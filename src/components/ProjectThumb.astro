@@ -1,0 +1,109 @@
+---
+import type { ProjectThumb } from '../data/content';
+
+interface Props {
+  kind: ProjectThumb;
+  name: string;
+}
+
+const { kind, name } = Astro.props;
+---
+
+{
+  kind === 'event-driven' ? (
+    <div
+      class="relative flex min-h-40 flex-col justify-between overflow-hidden bg-[#3a3358] p-4 md:min-h-full"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute inset-0 opacity-20"
+        style="background-image:linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);background-size:14px 14px"
+      />
+      <p class="relative font-pixel text-[9px] leading-relaxed text-white/85">{name}</p>
+      <svg
+        class="relative mx-auto mt-2 h-auto w-full max-w-[280px]"
+        viewBox="0 0 280 120"
+        shape-rendering="crispEdges"
+      >
+        <!-- API -->
+        <rect x="8" y="40" width="56" height="36" rx="4" fill="#6540a4" />
+        <text x="36" y="62" text-anchor="middle" fill="#efedf6" font-size="10" font-family="sans-serif">
+          API
+        </text>
+        <!-- arrow -->
+        <path d="M68 58h18" stroke="#a89acd" stroke-width="2" />
+        <path d="M82 54l8 4-8 4" fill="#a89acd" />
+        <!-- Outbox -->
+        <rect x="92" y="40" width="56" height="36" rx="4" fill="#4a3f68" stroke="#a89acd" />
+        <text x="120" y="62" text-anchor="middle" fill="#efedf6" font-size="9" font-family="sans-serif">
+          Outbox
+        </text>
+        <path d="M152 58h18" stroke="#a89acd" stroke-width="2" />
+        <path d="M166 54l8 4-8 4" fill="#a89acd" />
+        <!-- Kafka bus -->
+        <rect x="176" y="20" width="20" height="76" rx="3" fill="#51536b" />
+        <rect x="180" y="28" width="12" height="8" fill="#a89acd" />
+        <rect x="180" y="44" width="12" height="8" fill="#a89acd" />
+        <rect x="180" y="60" width="12" height="8" fill="#a89acd" />
+        <rect x="180" y="76" width="12" height="8" fill="#6540a4" />
+        <path d="M200 58h18" stroke="#a89acd" stroke-width="2" />
+        <path d="M214 54l8 4-8 4" fill="#a89acd" />
+        <!-- Consumer -->
+        <rect x="224" y="40" width="48" height="36" rx="4" fill="#6540a4" />
+        <text x="248" y="58" text-anchor="middle" fill="#efedf6" font-size="8" font-family="sans-serif">
+          Worker
+        </text>
+        <text x="248" y="70" text-anchor="middle" fill="#d2cde1" font-size="7" font-family="sans-serif">
+          + DLQ
+        </text>
+      </svg>
+    </div>
+  ) : (
+    <div
+      class="relative flex min-h-40 flex-col justify-between overflow-hidden bg-[#3a3358] p-4 md:min-h-full"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute inset-0 opacity-20"
+        style="background-image:linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);background-size:14px 14px"
+      />
+      <p class="relative font-pixel text-[9px] leading-relaxed text-white/85">{name}</p>
+      <svg
+        class="relative mx-auto mt-2 h-auto w-full max-w-[280px]"
+        viewBox="0 0 280 120"
+        shape-rendering="crispEdges"
+      >
+        <!-- Orchestrator -->
+        <rect x="100" y="8" width="80" height="28" rx="4" fill="#6540a4" />
+        <text x="140" y="26" text-anchor="middle" fill="#efedf6" font-size="9" font-family="sans-serif">
+          Orchestrator
+        </text>
+        <!-- lines down -->
+        <path d="M140 36v14" stroke="#a89acd" stroke-width="2" />
+        <path d="M60 50h160" stroke="#a89acd" stroke-width="2" />
+        <path d="M60 50v10" stroke="#a89acd" stroke-width="2" />
+        <path d="M140 50v10" stroke="#a89acd" stroke-width="2" />
+        <path d="M220 50v10" stroke="#a89acd" stroke-width="2" />
+        <!-- Agents -->
+        <rect x="28" y="60" width="64" height="24" rx="4" fill="#4a3f68" stroke="#a89acd" />
+        <text x="60" y="76" text-anchor="middle" fill="#efedf6" font-size="9" font-family="sans-serif">
+          Planner
+        </text>
+        <rect x="108" y="60" width="64" height="24" rx="4" fill="#4a3f68" stroke="#a89acd" />
+        <text x="140" y="76" text-anchor="middle" fill="#efedf6" font-size="9" font-family="sans-serif">
+          Coder
+        </text>
+        <rect x="188" y="60" width="64" height="24" rx="4" fill="#4a3f68" stroke="#a89acd" />
+        <text x="220" y="76" text-anchor="middle" fill="#efedf6" font-size="9" font-family="sans-serif">
+          Reviewer
+        </text>
+        <!-- HITL -->
+        <path d="M140 84v10" stroke="#a89acd" stroke-width="2" />
+        <rect x="96" y="94" width="88" height="20" rx="4" fill="#51536b" />
+        <text x="140" y="108" text-anchor="middle" fill="#efedf6" font-size="8" font-family="sans-serif">
+          Human review
+        </text>
+      </svg>
+    </div>
+  )
+}

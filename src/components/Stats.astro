@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../data/site';
+import { t, ui } from '../data/content';
+import SkillIcons from './icons/SkillIcons.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="reveal" aria-label={locale === 'en' ? 'Highlights' : 'Destaques'}>
+  <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4" role="list">
+    {
+      ui.stats.map((stat, index) => (
+        <li
+          class:list={[
+            'card-soft flex items-center gap-3 p-3.5 sm:p-4',
+            index === 0 && 'reveal-delay-1',
+            index === 1 && 'reveal-delay-2',
+            index > 1 && 'reveal-delay-3',
+          ]}
+        >
+          <span
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft-bg text-accent"
+            aria-hidden="true"
+          >
+            <SkillIcons name={stat.icon} class="h-5 w-5" />
+          </span>
+          <span class="text-xs font-medium leading-snug text-text sm:text-sm">
+            {t(stat.label, locale)}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

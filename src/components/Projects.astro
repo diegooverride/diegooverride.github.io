@@ -3,6 +3,7 @@ import type { Locale } from '../data/site';
 import { projects, t, ui } from '../data/content';
 import SectionTitle from './SectionTitle.astro';
 import SkillIcons from './icons/SkillIcons.astro';
+import ProjectThumb from './ProjectThumb.astro';
 
 interface Props {
   locale: Locale;
@@ -19,80 +20,64 @@ const { locale } = Astro.props;
     actionLabel={t(ui.projects.viewAll, locale)}
   />
 
-  <ul class="space-y-4" role="list">
-    {
-      projects.map((project) => (
-        <li class="card-soft overflow-hidden">
-          <div class="grid md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)]">
-            <div
-              class="relative min-h-36 bg-gradient-to-br from-[#3d2e6b] via-[#5e35b1] to-[#7e57c2] p-5 md:min-h-full"
-              aria-hidden="true"
-            >
-              <div class="absolute inset-0 opacity-30" style="background-image:linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);background-size:16px 16px" />
-              <div class="relative flex h-full flex-col justify-between gap-4 text-white">
-                <p class="font-pixel text-[10px] leading-relaxed opacity-90">
-                  {project.name}
-                </p>
-                <div class="rounded-xl border border-white/20 bg-black/25 p-3 backdrop-blur-sm">
-                  <p class="font-mono text-[11px] text-white/90">
-                    <span class="motion-caret text-emerald-300">▌</span>
-                    git clone
-                    <br />
-                    diegooverride/{project.name}
-                  </p>
-                </div>
-              </div>
-            </div>
+  {
+    projects.length > 0 ? (
+      <ul class="space-y-4" role="list">
+        {projects.map((project) => (
+          <li class="card-soft overflow-hidden">
+            <div class="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)]">
+              <ProjectThumb kind={project.thumb} name={project.name} />
 
-            <div class="flex flex-col gap-3 p-5">
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-base font-semibold tracking-tight text-text">
+              <div class="flex flex-col gap-3 p-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-base font-semibold tracking-tight text-text">
+                    <a
+                      href={project.href}
+                      class="hover:text-accent"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {project.name}
+                      <span class="sr-only"> (GitHub)</span>
+                    </a>
+                  </h3>
+                  <span class="pill">{t(project.status, locale)}</span>
+                </div>
+                <p class="text-sm leading-relaxed text-pretty text-text-muted">
+                  {t(project.description, locale)}
+                </p>
+                <ul class="flex flex-wrap gap-2" aria-label="Tech">
+                  {project.tags.map((tag) => (
+                    <li class="tag">{tag}</li>
+                  ))}
+                </ul>
+                <div class="mt-auto flex flex-wrap gap-2 pt-1">
                   <a
                     href={project.href}
-                    class="hover:text-accent"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {project.name}
-                    <span class="sr-only"> (GitHub)</span>
-                  </a>
-                </h3>
-                <span class="pill">{t(project.status, locale)}</span>
-              </div>
-              <p class="text-sm leading-relaxed text-pretty text-text-muted">
-                {t(project.description, locale)}
-              </p>
-              <ul class="flex flex-wrap gap-2" aria-label="Tech">
-                {project.tags.map((tag) => (
-                  <li class="tag">{tag}</li>
-                ))}
-              </ul>
-              <div class="mt-auto flex flex-wrap gap-2 pt-1">
-                <a
-                  href={project.href}
-                  class="btn-outline !px-3 !py-1.5 text-xs"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <SkillIcons name="github" class="h-3.5 w-3.5" />
-                  {t(ui.projects.viewRepo, locale)}
-                </a>
-                {project.liveHref ? (
-                  <a
-                    href={project.liveHref}
                     class="btn-outline !px-3 !py-1.5 text-xs"
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    <SkillIcons name="external" class="h-3.5 w-3.5" />
-                    {t(ui.projects.viewLive, locale)}
+                    <SkillIcons name="github" class="h-3.5 w-3.5" />
+                    {t(ui.projects.viewRepo, locale)}
                   </a>
-                ) : null}
+                  {project.liveHref ? (
+                    <a
+                      href={project.liveHref}
+                      class="btn-outline !px-3 !py-1.5 text-xs"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <SkillIcons name="external" class="h-3.5 w-3.5" />
+                      {t(ui.projects.viewLive, locale)}
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </div>
-          </div>
-        </li>
-      ))
-    }
-  </ul>
+          </li>
+        ))}
+      </ul>
+    ) : null
+  }
 </section>

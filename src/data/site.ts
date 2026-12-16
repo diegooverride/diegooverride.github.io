@@ -24,6 +24,11 @@ export const site = {
   phoneHref: 'tel:+5511987496121',
   linkedin: 'https://www.linkedin.com/in/diego-override/',
   github: 'https://github.com/diegooverride',
+  /**
+   * CV download hook: set to a public path (e.g. '/cv/diego-fernandes.pdf')
+   * when a PDF is added under public/. Leave null to hide the button.
+   */
+  cvPdfHref: null as string | null,
 } as const;
 
 export type Locale = 'en' | 'pt';

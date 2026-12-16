@@ -8,6 +8,8 @@ export type ExperienceItem = {
   summary: Record<Locale, string>;
 };
 
+export type ProjectThumb = 'event-driven' | 'ai-agents';
+
 export type ProjectItem = {
   name: string;
   href: string;
@@ -15,6 +17,7 @@ export type ProjectItem = {
   tags: string[];
   status: Record<Locale, string>;
   description: Record<Locale, string>;
+  thumb: ProjectThumb;
 };
 
 export type ExpertiseGroup = {
@@ -62,6 +65,7 @@ export const ui = {
     },
     github: { en: 'GitHub', pt: 'GitHub' },
     linkedin: { en: 'LinkedIn', pt: 'LinkedIn' },
+    downloadCv: { en: 'Download CV', pt: 'Baixar currículo' },
     heartsLabel: { en: 'Energy', pt: 'Energia' },
   },
   stats: [
@@ -71,15 +75,18 @@ export const ui = {
     },
     {
       icon: 'fullstack' as const,
-      label: { en: 'Full Stack', pt: 'Full Stack' },
+      label: { en: 'Full Stack (Web & Backend)', pt: 'Full Stack (Web & Backend)' },
     },
     {
       icon: 'architecture' as const,
-      label: { en: 'Architecture', pt: 'Arquitetura' },
+      label: {
+        en: 'Architecture (systems & integrations)',
+        pt: 'Arquitetura (sistemas e integrações)',
+      },
     },
     {
       icon: 'ai' as const,
-      label: { en: 'AI Engineering (growing)', pt: 'Engenharia de IA (em evolução)' },
+      label: { en: 'AI (growing)', pt: 'IA (em evolução)' },
     },
   ] satisfies StatItem[],
   expertise: {
@@ -110,8 +117,8 @@ export const ui = {
   contact: {
     title: { en: 'Contact', pt: 'Contato' },
     subtitle: {
-      en: 'Open to senior software engineering conversations.',
-      pt: 'Aberto a conversas sobre engenharia de software sênior.',
+      en: 'Open to new opportunities and conversations about senior software engineering.',
+      pt: 'Aberto a novas oportunidades e conversas sobre engenharia de software sênior.',
     },
     email: { en: 'Email', pt: 'E-mail' },
     linkedin: { en: 'LinkedIn', pt: 'LinkedIn' },
@@ -126,8 +133,8 @@ export const ui = {
   },
   avatar: {
     label: {
-      en: 'Original pixel-art scene of a developer with glasses and a beard at a desk',
-      pt: 'Cena em pixel art original de um desenvolvedor de óculos e barba no escritório',
+      en: 'Original 16-bit pixel art of a developer with glasses and a beard at a desk',
+      pt: 'Pixel art 16-bit original de um desenvolvedor de óculos e barba no escritório',
     },
   },
 } as const;
@@ -222,8 +229,8 @@ export const focusItems: FocusItem[] = [
   {
     title: { en: 'AI Engineering', pt: 'Engenharia de IA' },
     description: {
-      en: 'Agents, HITL workflows, and evals — growing craft, not inflated tenure.',
-      pt: 'Agentes, fluxos HITL e evals — craft em evolução, sem tenure inflada.',
+      en: 'Building agents, human-in-the-loop workflows, and evaluation smoke tests — still early and hands-on.',
+      pt: 'Construindo agentes, fluxos com human-in-the-loop e evals — ainda no começo, com prática direta.',
     },
     status: { en: 'In progress', pt: 'Em andamento' },
     tone: 'progress',
@@ -232,7 +239,7 @@ export const focusItems: FocusItem[] = [
   {
     title: { en: 'Distributed systems', pt: 'Sistemas distribuídos' },
     description: {
-      en: 'Deeper reliability patterns around messaging, outbox, and idempotency.',
+      en: 'Going deeper on reliability patterns around messaging, outbox, and idempotency.',
       pt: 'Aprofundar padrões de confiabilidade com mensageria, outbox e idempotência.',
     },
     status: { en: 'Planned', pt: 'Planejado' },
@@ -242,7 +249,7 @@ export const focusItems: FocusItem[] = [
   {
     title: { en: 'C# and .NET', pt: 'C# e .NET' },
     description: {
-      en: 'Expand existing C# experience into stronger .NET product work.',
+      en: 'Expanding existing C# experience into stronger .NET product work.',
       pt: 'Expandir a experiência atual em C# para mais produto em .NET.',
     },
     status: { en: 'Planned', pt: 'Planejado' },
@@ -257,30 +264,21 @@ export const projects: ProjectItem[] = [
     href: 'https://github.com/diegooverride/event-driven-order-platform',
     tags: ['NestJS', 'Kafka', 'Outbox', 'PostgreSQL'],
     status: { en: 'Public MVP', pt: 'MVP público' },
+    thumb: 'event-driven',
     description: {
-      en: 'Event-driven order processing: create order → transactional outbox → Kafka → idempotent consumer → retry + DLQ. Interview-defensible reliability path.',
-      pt: 'Processamento de pedidos event-driven: criar pedido → outbox transacional → Kafka → consumer idempotente → retry + DLQ. Caminho de confiabilidade defensável em entrevista.',
+      en: 'Event-driven order flow: create order → transactional outbox → Kafka → idempotent consumer → retry and DLQ. A small reliability sample, not a production platform.',
+      pt: 'Fluxo de pedidos event-driven: criar pedido → outbox transacional → Kafka → consumer idempotente → retry e DLQ. Amostra pequena de confiabilidade, não uma plataforma em produção.',
     },
   },
   {
     name: 'ai-engineering-agents',
     href: 'https://github.com/diegooverride/ai-engineering-agents',
     tags: ['NestJS', 'Agents', 'HITL', 'Evals'],
-    status: { en: 'Craft demo', pt: 'Demo de craft' },
+    status: { en: 'Learning demo', pt: 'Demo de aprendizado' },
+    thumb: 'ai-agents',
     description: {
-      en: 'AI-assisted engineering agents with specialized roles, stub tools, structured outputs, human-in-the-loop, and eval smoke tests — craft demo, not inflated AI tenure.',
-      pt: 'Agentes de engenharia assistidos por IA com papéis especializados, tools stub, saídas estruturadas, human-in-the-loop e evals — demo de craft, sem tenure de IA inflada.',
-    },
-  },
-  {
-    name: 'override-site',
-    href: 'https://github.com/diegooverride/override-site',
-    liveHref: 'https://override.dev.br',
-    tags: ['Next.js', 'Tailwind', 'SMTP'],
-    status: { en: 'Shipped product site', pt: 'Site de produto publicado' },
-    description: {
-      en: 'Public product site (Next.js) with contact flow over SMTP — treated here as a shipped engineering artifact, not a company pitch.',
-      pt: 'Site de produto público (Next.js) com formulário de contato via SMTP — tratado aqui como artefato de engenharia entregue, não como pitch comercial.',
+      en: 'AI-assisted engineering agents with specialized roles, stub tools, structured outputs, human-in-the-loop review, and eval smoke tests. A small learning demo, not a production system.',
+      pt: 'Agentes de engenharia assistidos por IA com papéis especializados, tools stub, saídas estruturadas, revisão human-in-the-loop e evals. Demo pequena de aprendizado, não um sistema em produção.',
     },
   },
 ];

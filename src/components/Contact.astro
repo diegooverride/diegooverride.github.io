@@ -33,20 +33,23 @@ const links = [
 
 <section id="contact" class="reveal" aria-labelledby="contact-heading">
   <SectionTitle id="contact-heading" title={t(ui.contact.title, locale)} />
-  <div class="card-soft p-5">
-    <p class="text-sm leading-relaxed text-text-muted">{t(ui.contact.subtitle, locale)}</p>
-    <ul class="mt-4 flex flex-wrap gap-2" role="list">
+  <div class="card-soft p-5 sm:p-6">
+    <p class="max-w-2xl text-sm leading-relaxed text-text-muted sm:text-base">
+      {t(ui.contact.subtitle, locale)}
+    </p>
+    <ul class="mt-5 flex flex-wrap gap-3" role="list">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
-              class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-accent shadow-soft transition-colors hover:border-accent hover:bg-accent-soft"
+              class="btn-outline"
               aria-label={link.label}
               rel={link.external ? 'noopener noreferrer' : undefined}
               target={link.external ? '_blank' : undefined}
             >
-              <SkillIcons name={link.icon} class="h-5 w-5" />
+              <SkillIcons name={link.icon} class="h-4 w-4" />
+              {link.label}
             </a>
           </li>
         ))

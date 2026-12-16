@@ -23,7 +23,7 @@ This is a **personal candidacy surface**, not a commercial Override agency promo
 - Astro (static)
 - TypeScript (strict)
 - Tailwind CSS v4 + CSS design tokens
-- Geist / Manrope for UI; Press Start 2P only for decorative pixel bits
+- Geist Variable for UI; Press Start 2P only for decorative pixel labels
 - ESLint + Prettier
 - Vitest (content/config smoke tests)
 - GitHub Actions → GitHub Pages
@@ -31,12 +31,13 @@ This is a **personal candidacy surface**, not a commercial Override agency promo
 ## Content
 
 - **EN default** at `/`, **PT** at `/pt/`
-- Two-column desktop layout (~55/45): hero + skills + projects | experience + education + focus + contact
+- Layout: Header → Hero + avatar → Stats → Experience | Skills → full-width Projects → Education + Focus → Contact → Footer
+- Max content width ~1280px (1200–1440 band)
 - Experience from CV: Thepes → JumpTech
-- Projects: `event-driven-order-platform`, `ai-engineering-agents`, `override-site` (engineering artifact, not company pitch)
+- Featured projects: `event-driven-order-platform`, `ai-engineering-agents` (honest MVP / learning-demo status)
 - Blog nav hidden until content exists
 - Contact: LinkedIn, GitHub, `diego.override@gmail.com`
-- No CV PDF download until one is provided
+- CV download hook via `site.cvPdfHref` (hidden until a PDF is added under `public/`)
 
 ## Local development
 

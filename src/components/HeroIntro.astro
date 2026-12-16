@@ -10,82 +10,70 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const cvHref = site.cvPdfHref;
 ---
 
-<section id="about" class="reveal space-y-6" aria-labelledby="hero-name">
-  <Hearts locale={locale} />
+<section id="about" class="reveal" aria-labelledby="hero-name">
+  <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.7fr)] lg:gap-10">
+    <div class="space-y-5">
+      <Hearts locale={locale} />
 
-  <div>
-    <p class="text-sm font-medium text-text-muted sm:text-base">{t(ui.hero.greeting, locale)}</p>
-    <h1
-      id="hero-name"
-      class="mt-1 font-display text-3xl font-bold tracking-tight text-text sm:text-4xl lg:text-[2.65rem]"
-    >
-      {site.name}
-    </h1>
+      <div>
+        <p class="text-sm font-medium text-text-muted sm:text-base">{t(ui.hero.greeting, locale)}</p>
+        <h1
+          id="hero-name"
+          class="mt-1 font-display text-3xl font-bold tracking-tight text-text sm:text-4xl lg:text-[2.5rem] lg:leading-tight"
+        >
+          {site.name}
+        </h1>
 
-    <div class="mt-4">
-      <span
-        class="inline-flex items-center gap-2 rounded-[var(--radius-pill)] bg-accent px-3.5 py-1.5 text-sm font-medium text-white shadow-soft"
-      >
-        <SkillIcons name="controller" class="h-4 w-4" />
-        {t(ui.hero.badge, locale)}
-      </span>
+        <div class="mt-4">
+          <span
+            class="inline-flex items-center gap-2 rounded-[var(--radius-pill)] bg-accent px-3.5 py-1.5 text-sm font-medium text-white shadow-soft"
+          >
+            <SkillIcons name="controller" class="h-4 w-4" />
+            {t(ui.hero.badge, locale)}
+          </span>
+        </div>
+
+        <p class="mt-4 text-sm font-semibold text-accent sm:text-base">{t(ui.hero.roles, locale)}</p>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-pretty text-text-muted sm:text-[0.95rem] sm:leading-7">
+          {t(ui.hero.sub, locale)}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={site.github}
+          class="btn-outline"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <SkillIcons name="github" class="h-4 w-4" />
+          {t(ui.hero.github, locale)}
+        </a>
+        <a
+          href={site.linkedin}
+          class="btn-outline"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <SkillIcons name="linkedin" class="h-4 w-4" />
+          {t(ui.hero.linkedin, locale)}
+        </a>
+        {
+          cvHref ? (
+            <a href={cvHref} class="btn-outline" download>
+              <SkillIcons name="download" class="h-4 w-4" />
+              {t(ui.hero.downloadCv, locale)}
+            </a>
+          ) : null
+        }
+      </div>
     </div>
 
-    <p class="mt-4 text-sm font-semibold text-accent sm:text-base">{t(ui.hero.roles, locale)}</p>
-    <p class="mt-3 max-w-xl text-sm leading-relaxed text-pretty text-text-muted sm:text-base">
-      {t(ui.hero.sub, locale)}
-    </p>
-  </div>
-
-  <div class="flex flex-wrap gap-3">
-    <a
-      href={site.github}
-      class="btn-outline"
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      <SkillIcons name="github" class="h-4 w-4" />
-      {t(ui.hero.github, locale)}
-    </a>
-    <a
-      href={site.linkedin}
-      class="btn-outline"
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      <SkillIcons name="linkedin" class="h-4 w-4" />
-      {t(ui.hero.linkedin, locale)}
-    </a>
-  </div>
-
-  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4" role="list">
-    {
-      ui.stats.map((stat, index) => (
-        <li
-          class:list={[
-            'card-soft flex flex-col items-start gap-2 p-3',
-            index === 0 && 'reveal-delay-1',
-            index === 1 && 'reveal-delay-2',
-            index > 1 && 'reveal-delay-3',
-          ]}
-        >
-          <span class="text-accent" aria-hidden="true">
-            <SkillIcons
-              name={stat.icon === 'architecture' ? 'architecture' : stat.icon}
-              class="h-5 w-5"
-            />
-          </span>
-          <span class="text-xs font-medium leading-snug text-text sm:text-[13px]">
-            {t(stat.label, locale)}
-          </span>
-        </li>
-      ))
-    }
-  </ul>
-
-  <div class="reveal-delay-2">
-    <PixelAvatar locale={locale} />
+    <div class="mx-auto w-full max-w-[280px] justify-self-center lg:max-w-[300px] lg:justify-self-end">
+      <PixelAvatar locale={locale} />
+    </div>
   </div>
 </section>

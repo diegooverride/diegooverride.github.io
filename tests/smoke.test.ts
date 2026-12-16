@@ -22,15 +22,30 @@ describe('portfolio content smoke', () => {
     ]);
   });
 
-  it('links only real engineering project repos', () => {
+  it('features honest engineering project repos without commercial Override pitch', () => {
     expect(projects.map((project) => project.name)).toEqual([
       'event-driven-order-platform',
       'ai-engineering-agents',
-      'override-site',
     ]);
+    expect(projects.every((project) => project.name !== 'override-site')).toBe(true);
     for (const project of projects) {
       expect(project.href).toMatch(/^https:\/\/github\.com\/diegooverride\//);
+      expect(project.thumb).toBeTruthy();
     }
+  });
+
+  it('avoids inflated AI marketing copy in featured projects', () => {
+    const blob = projects
+      .map((project) => `${project.description.en} ${project.description.pt} ${project.status.en}`)
+      .join(' ')
+      .toLowerCase();
+    expect(blob).not.toMatch(/\bcraft\b/);
+    expect(blob).not.toMatch(/\btenure\b/);
+    expect(blob).not.toMatch(/interview-defensible/);
+  });
+
+  it('keeps CV download hidden until a PDF path is configured', () => {
+    expect(site.cvPdfHref).toBeNull();
   });
 
   it('keeps expertise groups non-empty', () => {

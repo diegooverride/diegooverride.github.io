@@ -7,8 +7,8 @@ export const site = {
     pt: 'Diego Fernandes — Senior Software Engineer',
   },
   description: {
-    en: 'Full stack software engineer with 13+ years building and evolving digital products. Based in São Paulo, Brazil.',
-    pt: 'Engenheiro de software full stack com mais de 13 anos construindo e evoluindo produtos digitais. São Paulo, Brasil.',
+    en: 'Senior Software Engineer with 13+ years building enterprise systems end-to-end — architecture, integration, quality, and production delivery. São Paulo, Brazil.',
+    pt: 'Engenheiro de software sênior com mais de 13 anos construindo sistemas corporativos de ponta a ponta — arquitetura, integração, qualidade e entrega em produção. São Paulo, Brasil.',
   },
   url: 'https://diegooverride.github.io',
   locale: {

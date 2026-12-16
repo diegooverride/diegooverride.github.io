@@ -1,7 +1,6 @@
 ---
 import { site, type Locale } from '../data/site';
 import { t, ui } from '../data/content';
-import SectionTitle from './SectionTitle.astro';
 import SkillIcons from './icons/SkillIcons.astro';
 
 interface Props {
@@ -31,13 +30,19 @@ const links = [
 ];
 ---
 
-<section id="contact" class="reveal" aria-labelledby="contact-heading">
-  <SectionTitle id="contact-heading" title={t(ui.contact.title, locale)} />
-  <div class="card-soft p-5 sm:p-6">
-    <p class="max-w-2xl text-sm leading-relaxed text-text-muted sm:text-base">
+<section id="contact" class="reveal pb-2" aria-labelledby="contact-heading">
+  <div class="mx-auto max-w-3xl text-center">
+    <h2
+      id="contact-heading"
+      class="font-display text-2xl font-semibold tracking-tight text-text sm:text-3xl lg:text-[2rem] lg:leading-snug"
+    >
+      {t(ui.contact.title, locale)}
+    </h2>
+    <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-text-muted sm:text-base">
       {t(ui.contact.subtitle, locale)}
     </p>
-    <ul class="mt-5 flex flex-wrap gap-3" role="list">
+
+    <ul class="mt-7 flex flex-wrap items-center justify-center gap-3" role="list">
       {
         links.map((link) => (
           <li>
@@ -55,8 +60,9 @@ const links = [
         ))
       }
     </ul>
-    <p class="mt-4 text-sm text-text">
-      <a class="font-medium text-accent hover:text-accent-hover" href={`mailto:${site.email}`}>
+
+    <p class="mt-5 text-sm text-text">
+      <a class="font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline" href={`mailto:${site.email}`}>
         {site.email}
       </a>
     </p>

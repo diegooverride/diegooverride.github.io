@@ -23,11 +23,15 @@ describe('portfolio content smoke', () => {
   });
 
   it('features honest engineering project repos without commercial Override pitch', () => {
-    expect(projects.map((project) => project.name)).toEqual([
+    expect(projects.map((project) => project.slug)).toEqual([
       'event-driven-order-platform',
       'ai-engineering-agents',
     ]);
-    expect(projects.every((project) => project.name !== 'override-site')).toBe(true);
+    expect(projects.map((project) => project.title)).toEqual([
+      'Event-Driven Order Platform',
+      'AI Engineering Agents',
+    ]);
+    expect(projects.every((project) => project.slug !== 'override-site')).toBe(true);
     for (const project of projects) {
       expect(project.href).toMatch(/^https:\/\/github\.com\/diegooverride\//);
       expect(project.thumb).toBeTruthy();
@@ -42,15 +46,17 @@ describe('portfolio content smoke', () => {
     expect(blob).not.toMatch(/\bcraft\b/);
     expect(blob).not.toMatch(/\btenure\b/);
     expect(blob).not.toMatch(/interview-defensible/);
+    expect(blob).not.toMatch(/not a production/);
   });
 
   it('keeps CV download hidden until a PDF path is configured', () => {
     expect(site.cvPdfHref).toBeNull();
   });
 
-  it('keeps expertise groups non-empty and includes AI-assisted Engineering', () => {
-    expect(expertise.length).toBe(7);
+  it('keeps twelve expertise groups including AI-assisted Engineering', () => {
+    expect(expertise.length).toBe(12);
     expect(expertise.some((group) => group.title.en === 'AI-assisted Engineering')).toBe(true);
+    expect(expertise[0]?.title.pt).toBe('Linguagens');
     for (const group of expertise) {
       expect(group.items.length).toBeGreaterThan(0);
     }
@@ -61,6 +67,8 @@ describe('portfolio content smoke', () => {
     expect(ui.stats.find((s) => s.icon === 'ai')?.label.pt).toBe('Desenvolvimento assistido por IA');
     expect(ui.hero.roles.en).toContain('AI-assisted Engineering');
     expect(ui.hero.roles.pt).toContain('Desenvolvimento assistido por IA');
+    expect(ui.hero.sub.en).toContain('Senior Software Engineer');
+    expect(ui.hero.subMore.en.toLowerCase()).toContain('end-to-end');
     const focusAi = focusItems[0];
     expect(focusAi?.title.en).toBe('AI Engineering');
     expect(focusAi?.status.en).toBe('Deepening expertise');
@@ -73,6 +81,11 @@ describe('portfolio content smoke', () => {
     expect(focusItems).toHaveLength(3);
     expect(focusItems[0]?.tone).toBe('progress');
     expect(focusItems.slice(1).every((item) => item.tone === 'planned')).toBe(true);
+  });
+
+  it('uses the approved contact headline', () => {
+    expect(ui.contact.title.pt).toBe('Vamos construir algo juntos?');
+    expect(ui.contact.title.en).toBe("Let's build something together.");
   });
 
   it('provides EN and PT UI strings', () => {

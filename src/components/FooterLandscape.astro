@@ -42,8 +42,8 @@ const height = 682;
 <style>
   .footer-landscape {
     /* Full-bleed band: grows with viewport, capped on ultrawide */
-    height: clamp(140px, 14vw + 72px, 420px);
-    max-height: 420px;
+    height: clamp(160px, 16vw + 64px, 400px);
+    max-height: 400px;
   }
 
   .footer-landscape__img {
@@ -51,7 +51,8 @@ const height = 682;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center bottom;
+    /* Bias slightly above bottom so sky, tree, and flag stay in frame */
+    object-position: center 42%;
     /* Crisp pixel art; avoid soft resampling when upscaled */
     image-rendering: -moz-crisp-edges;
     image-rendering: pixelated;

@@ -11,7 +11,10 @@ export type ExperienceItem = {
 export type ProjectThumb = 'event-driven' | 'ai-agents';
 
 export type ProjectItem = {
-  name: string;
+  /** Editorial display title */
+  title: string;
+  /** Repo slug (for tests / internals) */
+  slug: string;
   href: string;
   liveHref?: string;
   tags: string[];
@@ -20,10 +23,24 @@ export type ProjectItem = {
   thumb: ProjectThumb;
 };
 
+export type ExpertiseIcon =
+  | 'languages'
+  | 'backend'
+  | 'frontend'
+  | 'data'
+  | 'architecture'
+  | 'integration'
+  | 'infra'
+  | 'performance'
+  | 'messaging'
+  | 'quality'
+  | 'devops'
+  | 'ai';
+
 export type ExpertiseGroup = {
   title: Record<Locale, string>;
   items: string[];
-  icon: 'backend' | 'frontend' | 'infra' | 'data' | 'architecture' | 'quality' | 'ai';
+  icon: ExpertiseIcon;
 };
 
 export type FocusItem = {
@@ -60,8 +77,12 @@ export const ui = {
       pt: 'Full Stack · Arquitetura de Software · Desenvolvimento assistido por IA',
     },
     sub: {
-      en: 'Full stack software engineer with 13+ years building and evolving digital products and corporate solutions — from business needs to production delivery.',
-      pt: 'Engenheiro de software full stack com mais de 13 anos de experiência no desenvolvimento e evolução de produtos digitais e soluções corporativas — do entendimento do negócio à entrega em produção.',
+      en: 'Senior Software Engineer with over 13 years of experience building and evolving enterprise systems, web applications, and digital platforms.',
+      pt: 'Engenheiro de software sênior com mais de 13 anos de experiência na construção e evolução de sistemas corporativos, aplicações web e plataformas digitais.',
+    },
+    subMore: {
+      en: 'End-to-end involvement, from requirements analysis and architectural design to implementation, integration, quality assurance, and production delivery, with a focus on scalability, security, and maintainability.',
+      pt: 'Atuação de ponta a ponta, desde a análise de requisitos e definição de soluções arquiteturais até a implementação, integração, qualidade e entrega em produção, com foco em escalabilidade, segurança e manutenibilidade.',
     },
     github: { en: 'GitHub', pt: 'GitHub' },
     linkedin: { en: 'LinkedIn', pt: 'LinkedIn' },
@@ -115,15 +136,18 @@ export const ui = {
   },
   landscape: {
     label: {
-      en: 'Panoramic pixel-art landscape of a developer’s journey',
-      pt: 'Paisagem panorâmica em pixel art da jornada do desenvolvedor',
+      en: 'Panoramic pixel-art landscape of a developer’s journey — tree, lantern, mountains, lake, sun, path, and flag',
+      pt: 'Paisagem panorâmica em pixel art da jornada do desenvolvedor — árvore, lanterna, montanhas, lago, sol, caminho e bandeira',
     },
   },
   contact: {
-    title: { en: 'Contact', pt: 'Contato' },
+    title: {
+      en: "Let's build something together.",
+      pt: 'Vamos construir algo juntos?',
+    },
     subtitle: {
-      en: 'Open to new opportunities and conversations about senior software engineering.',
-      pt: 'Aberto a novas oportunidades e conversas sobre engenharia de software sênior.',
+      en: 'Open to conversations about senior software engineering, architecture, and AI-assisted delivery.',
+      pt: 'Aberto a conversas sobre engenharia de software sênior, arquitetura e entrega assistida por IA.',
     },
     email: { en: 'Email', pt: 'E-mail' },
     linkedin: { en: 'LinkedIn', pt: 'LinkedIn' },
@@ -151,8 +175,8 @@ export const experience: ExperienceItem[] = [
     period: { en: 'May 2024 – Present', pt: 'Maio de 2024 – atual' },
     location: { en: 'Remote, São Paulo', pt: 'Remoto, São Paulo' },
     summary: {
-      en: 'Building and evolving scalable digital products — from understanding business needs through solution development, technical decisions, and production delivery.',
-      pt: 'Construção e evolução de produtos digitais escaláveis, com participação no entendimento das necessidades do negócio, desenvolvimento de soluções, decisões técnicas e entregas em produção.',
+      en: 'End-to-end ownership on scalable digital products: clarifying business requirements, shaping technical solutions and architecture decisions, implementing features, and delivering to production.',
+      pt: 'Atuação de ponta a ponta em produtos digitais escaláveis: entendimento de requisitos de negócio, definição de soluções e decisões técnicas, implementação e entrega em produção.',
     },
   },
   {
@@ -161,8 +185,8 @@ export const experience: ExperienceItem[] = [
     period: { en: 'June 2021 – April 2024', pt: 'Junho de 2021 – abril de 2024' },
     location: { en: 'São Paulo, SP', pt: 'São Paulo, SP' },
     summary: {
-      en: 'Developed and evolved large-scale digital products, including technical solution design, feature implementation, and collaboration on architecture, testing, and security processes.',
-      pt: 'Desenvolvimento e evolução de produtos digitais de grande escala, incluindo definição de soluções técnicas, implementação de funcionalidades e colaboração em processos de arquitetura, testes e segurança.',
+      en: 'Built and evolved large-scale digital products — technical solution design, feature delivery, and collaboration on architecture, automated testing, and security practices in production environments.',
+      pt: 'Desenvolvimento e evolução de produtos digitais de grande escala — definição de soluções técnicas, entrega de funcionalidades e colaboração em arquitetura, testes automatizados e práticas de segurança em produção.',
     },
   },
   {
@@ -171,8 +195,8 @@ export const experience: ExperienceItem[] = [
     period: { en: 'September 2019 – June 2021', pt: 'Setembro de 2019 – junho de 2021' },
     location: { en: 'São Paulo, SP', pt: 'São Paulo, SP' },
     summary: {
-      en: 'Developed and evolved e-commerce solutions, integrations, and continuous improvements for digital platforms.',
-      pt: 'Desenvolvimento e evolução de soluções para e-commerce, integrações e melhorias contínuas de plataformas digitais.',
+      en: 'Delivered and evolved e-commerce platforms with continuous improvements and corporate system integrations across the stack.',
+      pt: 'Entrega e evolução de plataformas de e-commerce, com melhorias contínuas e integrações corporativas ao longo do stack.',
     },
   },
   {
@@ -181,8 +205,8 @@ export const experience: ExperienceItem[] = [
     period: { en: 'June 2019 – August 2019', pt: 'Junho de 2019 – agosto de 2019' },
     location: { en: 'São Paulo, SP', pt: 'São Paulo, SP' },
     summary: {
-      en: 'Developed and maintained features for proposal analysis and processing flows, business rules, and internal processes.',
-      pt: 'Desenvolvimento e manutenção de funcionalidades voltadas a fluxos de análise e processamento de propostas, regras de negócio e processos internos.',
+      en: 'Implemented and maintained proposal analysis and processing flows, encoding business rules and supporting internal operational processes.',
+      pt: 'Implementação e manutenção de fluxos de análise e processamento de propostas, com regras de negócio e suporte a processos operacionais internos.',
     },
   },
   {
@@ -191,37 +215,67 @@ export const experience: ExperienceItem[] = [
     period: { en: 'September 2013 – May 2019', pt: 'Setembro de 2013 – maio de 2019' },
     location: { en: 'São Paulo, SP', pt: 'São Paulo, SP' },
     summary: {
-      en: 'Built enterprise solutions across market sectors, including applications and features for corporate demands.',
-      pt: 'Desenvolvimento de soluções empresariais para diferentes setores do mercado, incluindo aplicações e funcionalidades voltadas a demandas corporativas.',
+      en: 'Developed enterprise applications and features for corporate clients across market sectors, from requirements through delivery.',
+      pt: 'Desenvolvimento de aplicações e funcionalidades empresariais para clientes corporativos em diferentes setores — dos requisitos à entrega.',
     },
   },
 ];
 
 export const expertise: ExpertiseGroup[] = [
   {
+    title: { en: 'Languages', pt: 'Linguagens' },
+    icon: 'languages',
+    items: ['TypeScript', 'JavaScript', 'C#', 'PHP'],
+  },
+  {
     title: { en: 'Backend', pt: 'Backend' },
     icon: 'backend',
-    items: ['Node.js', 'TypeScript', 'NestJS', 'C#', 'PHP'],
+    items: ['Node.js', 'NestJS', 'REST APIs', 'Business rules'],
   },
   {
     title: { en: 'Frontend', pt: 'Frontend' },
     icon: 'frontend',
-    items: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind'],
+    items: ['React', 'Next.js', 'Vue.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
   },
   {
-    title: { en: 'Infrastructure', pt: 'Infraestrutura' },
-    icon: 'infra',
-    items: ['Docker', 'GCP', 'Nginx', 'CI/CD', 'Git'],
-  },
-  {
-    title: { en: 'Data', pt: 'Dados' },
+    title: { en: 'Databases', pt: 'Banco de dados' },
     icon: 'data',
-    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'],
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Data modeling'],
   },
   {
-    title: { en: 'Architecture', pt: 'Arquitetura' },
+    title: { en: 'Software architecture', pt: 'Arquitetura de software' },
     icon: 'architecture',
-    items: ['System design', 'Integrations', 'Cloud', 'Product delivery'],
+    items: ['System Design', 'Microservices', 'Layered architecture'],
+  },
+  {
+    title: { en: 'System integration', pt: 'Integração de sistemas' },
+    icon: 'integration',
+    items: ['REST APIs', 'Enterprise integrations'],
+  },
+  {
+    title: { en: 'Cloud & Infrastructure', pt: 'Cloud & Infraestrutura' },
+    icon: 'infra',
+    items: ['Google Cloud Platform', 'Docker', 'Nginx', 'Linux', 'Azure'],
+  },
+  {
+    title: { en: 'Performance & Scalability', pt: 'Performance & Escalabilidade' },
+    icon: 'performance',
+    items: ['Redis', 'Caching', 'Async processing', 'Load testing'],
+  },
+  {
+    title: { en: 'Messaging', pt: 'Mensageria' },
+    icon: 'messaging',
+    items: ['Kafka', 'Queues', 'Event processing'],
+  },
+  {
+    title: { en: 'Quality & Security', pt: 'Qualidade & Segurança' },
+    icon: 'quality',
+    items: ['Automated tests', 'Code Review', 'Regression testing', 'Security collaboration'],
+  },
+  {
+    title: { en: 'DevOps & Delivery', pt: 'DevOps & Entrega' },
+    icon: 'devops',
+    items: ['Git', 'GitHub', 'CI/CD', 'Pull Requests', 'Release management'],
   },
   {
     title: { en: 'AI-assisted Engineering', pt: 'AI-assisted Engineering' },
@@ -232,13 +286,7 @@ export const expertise: ExpertiseGroup[] = [
       'Skills',
       'Prompt Engineering',
       'AI-assisted Development',
-      'Engineering Workflows',
     ],
-  },
-  {
-    title: { en: 'Quality', pt: 'Qualidade' },
-    icon: 'quality',
-    items: ['Testing', 'Security collaboration', 'Maintainability'],
   },
 ];
 
@@ -246,8 +294,8 @@ export const focusItems: FocusItem[] = [
   {
     title: { en: 'AI Engineering', pt: 'Engenharia de IA' },
     description: {
-      en: 'Deepening my expertise in building AI-powered applications with LLMs, RAG, embeddings, agent orchestration, and automated evaluations.',
-      pt: 'Aprofundamento no desenvolvimento de aplicações inteligentes com LLMs, RAG, embeddings, orquestração de agentes e avaliações automatizadas.',
+      en: 'Deepening expertise in LLMs, RAG, embeddings, agents, and automated evaluations — distinct from day-to-day AI-assisted engineering practice.',
+      pt: 'Aprofundamento em LLMs, RAG, embeddings, agentes e avaliações automatizadas — separado da prática cotidiana de engenharia assistida por IA.',
     },
     status: { en: 'Deepening expertise', pt: 'Em aprofundamento' },
     tone: 'progress',
@@ -256,8 +304,8 @@ export const focusItems: FocusItem[] = [
   {
     title: { en: 'Distributed systems', pt: 'Sistemas distribuídos' },
     description: {
-      en: 'Going deeper on reliability patterns around messaging, outbox, and idempotency.',
-      pt: 'Aprofundar padrões de confiabilidade com mensageria, outbox e idempotência.',
+      en: 'Going deeper on event-driven architecture, messaging, resilience, and observability.',
+      pt: 'Aprofundar arquitetura orientada a eventos, mensageria, resiliência e observabilidade.',
     },
     status: { en: 'Planned', pt: 'Planejado' },
     tone: 'planned',
@@ -266,8 +314,8 @@ export const focusItems: FocusItem[] = [
   {
     title: { en: 'C# and .NET', pt: 'C# e .NET' },
     description: {
-      en: 'Expanding existing C# experience into stronger .NET product work.',
-      pt: 'Expandir a experiência atual em C# para mais produto em .NET.',
+      en: 'Expanding existing C# experience into modern architectures and distributed .NET solutions.',
+      pt: 'Expandir a experiência atual em C# para arquiteturas modernas e soluções distribuídas em .NET.',
     },
     status: { en: 'Planned', pt: 'Planejado' },
     tone: 'planned',
@@ -277,25 +325,27 @@ export const focusItems: FocusItem[] = [
 
 export const projects: ProjectItem[] = [
   {
-    name: 'event-driven-order-platform',
+    title: 'Event-Driven Order Platform',
+    slug: 'event-driven-order-platform',
     href: 'https://github.com/diegooverride/event-driven-order-platform',
     tags: ['NestJS', 'Kafka', 'Outbox', 'PostgreSQL'],
-    status: { en: 'Public MVP', pt: 'MVP público' },
+    status: { en: 'MVP', pt: 'MVP' },
     thumb: 'event-driven',
     description: {
-      en: 'Event-driven order flow: create order → transactional outbox → Kafka → idempotent consumer → retry and DLQ. A small reliability sample, not a production platform.',
-      pt: 'Fluxo de pedidos event-driven: criar pedido → outbox transacional → Kafka → consumer idempotente → retry e DLQ. Amostra pequena de confiabilidade, não uma plataforma em produção.',
+      en: 'Demonstrative event-driven architecture exploring reliability patterns in distributed systems. Implements order processing, Transactional Outbox, Kafka messaging, idempotent consumers, retry policies, and a Dead Letter Queue.',
+      pt: 'Projeto demonstrativo de arquitetura orientada a eventos, explorando padrões de confiabilidade em sistemas distribuídos. Implementa processamento de pedidos, Transactional Outbox, mensageria com Kafka, consumidores idempotentes, políticas de retry e Dead Letter Queue.',
     },
   },
   {
-    name: 'ai-engineering-agents',
+    title: 'AI Engineering Agents',
+    slug: 'ai-engineering-agents',
     href: 'https://github.com/diegooverride/ai-engineering-agents',
     tags: ['NestJS', 'Agents', 'HITL', 'Evals'],
-    status: { en: 'Learning demo', pt: 'Demo de aprendizado' },
+    status: { en: 'Experimental demo', pt: 'Demo experimental' },
     thumb: 'ai-agents',
     description: {
-      en: 'AI-assisted engineering agents with specialized roles, stub tools, structured outputs, human-in-the-loop review, and eval smoke tests. A small learning demo, not a production system.',
-      pt: 'Agentes de engenharia assistidos por IA com papéis especializados, tools stub, saídas estruturadas, revisão human-in-the-loop e evals. Demo pequena de aprendizado, não um sistema em produção.',
+      en: 'Experimental AI-assisted engineering project exploring orchestration of specialized agents across software development stages. Demonstrates structured workflows, tool integration, human-in-the-loop review, and evaluation mechanisms.',
+      pt: 'Projeto experimental de engenharia assistida por IA, explorando a orquestração de agentes especializados em diferentes etapas do desenvolvimento de software. Demonstra workflows estruturados, integração de ferramentas, revisão human-in-the-loop e mecanismos de avaliação.',
     },
   },
 ];

@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import { t, ui } from '../data/content';
+import type { Locale } from '../data/site';
+import profileDiego from '../assets/profile-diego.webp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const alt = t(ui.avatar.label, locale);
+const size = 320;
+---
+
+<figure class="relative mx-auto w-full max-w-[320px] lg:max-w-[360px]">
+  <div
+    class="relative overflow-hidden rounded-2xl border border-border bg-bg-soft shadow-soft"
+  >
+    <Image
+      src={profileDiego}
+      alt={alt}
+      width={size}
+      height={size}
+      widths={[280, 320, 360, 640, 720]}
+      sizes="(min-width: 1024px) 360px, 320px"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="aspect-square h-auto w-full object-cover"
+    />
+  </div>
+
+  <!-- Tiny pixel corner accents (outside the face area) -->
+  <span class="pointer-events-none absolute -top-1 -left-1 h-3 w-3" aria-hidden="true">
+    <span class="absolute top-0 left-0 h-1 w-3 bg-accent"></span>
+    <span class="absolute top-0 left-0 h-3 w-1 bg-accent"></span>
+  </span>
+  <span class="pointer-events-none absolute -top-1 -right-1 h-3 w-3" aria-hidden="true">
+    <span class="absolute top-0 right-0 h-1 w-3 bg-accent"></span>
+    <span class="absolute top-0 right-0 h-3 w-1 bg-accent"></span>
+  </span>
+  <span class="pointer-events-none absolute -bottom-1 -left-1 h-3 w-3" aria-hidden="true">
+    <span class="absolute bottom-0 left-0 h-1 w-3 bg-accent"></span>
+    <span class="absolute bottom-0 left-0 h-3 w-1 bg-accent"></span>
+  </span>
+  <span class="pointer-events-none absolute -right-1 -bottom-1 h-3 w-3" aria-hidden="true">
+    <span class="absolute right-0 bottom-0 h-1 w-3 bg-accent"></span>
+    <span class="absolute right-0 bottom-0 h-3 w-1 bg-accent"></span>
+  </span>
+</figure>

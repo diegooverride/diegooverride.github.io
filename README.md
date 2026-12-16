@@ -4,7 +4,7 @@ Personal hiring portfolio for **Diego Fernandes de Oliveira** — Senior Softwar
 
 Live site: [https://diegooverride.github.io](https://diegooverride.github.io)
 
-This is a **personal candidacy surface**, not a commercial Override agency promo. Visual direction: professional portfolio with light retro-gaming accents (lavender UI, original pixel avatar room, pixel footer landscape).
+This is a **personal candidacy surface**, not a commercial Override agency promo. Visual direction: professional portfolio with light retro-gaming accents (lavender UI, official profile photo in the hero, pixel footer landscape).
 
 ## Why Astro (not Next.js)
 

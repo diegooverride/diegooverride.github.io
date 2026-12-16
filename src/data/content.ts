@@ -133,8 +133,8 @@ export const ui = {
   },
   avatar: {
     label: {
-      en: 'Original 16-bit pixel art of a developer with glasses and a beard at a desk',
-      pt: 'Pixel art 16-bit original de um desenvolvedor de óculos e barba no escritório',
+      en: 'Photograph of Diego Fernandes de Oliveira, a software engineer with a beard and glasses, wearing a black cap and headphones in a purple-lit room',
+      pt: 'Fotografia de Diego Fernandes de Oliveira, engenheiro de software de barba e óculos, com boné preto e fones de ouvido em um ambiente iluminado em roxo',
     },
   },
 } as const;

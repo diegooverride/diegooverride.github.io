@@ -3,7 +3,7 @@ import { site, type Locale } from '../data/site';
 import { t, ui } from '../data/content';
 import Hearts from './Hearts.astro';
 import SkillIcons from './icons/SkillIcons.astro';
-import PixelAvatar from './PixelAvatar.astro';
+import ProfilePhoto from './ProfilePhoto.astro';
 
 interface Props {
   locale: Locale;
@@ -72,8 +72,8 @@ const cvHref = site.cvPdfHref;
       </div>
     </div>
 
-    <div class="mx-auto w-full max-w-[280px] justify-self-center lg:max-w-[300px] lg:justify-self-end">
-      <PixelAvatar locale={locale} />
+    <div class="justify-self-center lg:justify-self-end">
+      <ProfilePhoto locale={locale} />
     </div>
   </div>
 </section>

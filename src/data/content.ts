@@ -133,8 +133,8 @@ export const ui = {
   footer: {
     backToTop: { en: 'Back to top', pt: 'Voltar ao topo' },
     builtWith: {
-      en: 'Personal hiring portfolio. Built with Astro.',
-      pt: 'Portfólio pessoal para candidaturas. Feito com Astro.',
+      en: 'Portfolio built with Astro.',
+      pt: 'Portfólio feito com Astro.',
     },
   },
   avatar: {

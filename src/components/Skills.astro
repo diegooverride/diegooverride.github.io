@@ -9,25 +9,35 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const count = expertise.length;
 ---
 
 <section id="expertise" class="reveal" aria-labelledby="expertise-heading">
   <SectionTitle id="expertise-heading" title={t(ui.expertise.title, locale)} />
-  <ul class="grid gap-3 sm:grid-cols-2" role="list">
+  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="list">
     {
-      expertise.map((group) => (
-        <li class="card-soft p-4">
-          <div class="mb-2 flex items-center gap-2 text-accent">
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-accent-soft-bg">
-              <SkillIcons name={group.icon} class="h-4 w-4" />
-            </span>
-            <h3 class="text-sm font-semibold text-text">{t(group.title, locale)}</h3>
-          </div>
-          <p class="text-xs leading-relaxed text-text-muted sm:text-sm">
-            {group.items.join(' · ')}
-          </p>
-        </li>
-      ))
+      expertise.map((group, index) => {
+        const isLast = index === count - 1;
+        const centerLastOnLg = count % 3 === 1 && isLast;
+        return (
+          <li
+            class:list={[
+              'card-soft p-4',
+              centerLastOnLg && 'lg:col-start-2',
+            ]}
+          >
+            <div class="mb-2 flex items-center gap-2 text-accent">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-accent-soft-bg">
+                <SkillIcons name={group.icon} class="h-4 w-4" />
+              </span>
+              <h3 class="text-sm font-semibold text-text">{t(group.title, locale)}</h3>
+            </div>
+            <p class="text-xs leading-relaxed text-text-muted sm:text-sm">
+              {group.items.join(' · ')}
+            </p>
+          </li>
+        );
+      })
     }
   </ul>
 </section>

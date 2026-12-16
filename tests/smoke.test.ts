@@ -48,11 +48,25 @@ describe('portfolio content smoke', () => {
     expect(site.cvPdfHref).toBeNull();
   });
 
-  it('keeps expertise groups non-empty', () => {
-    expect(expertise.length).toBe(6);
+  it('keeps expertise groups non-empty and includes AI-assisted Engineering', () => {
+    expect(expertise.length).toBe(7);
+    expect(expertise.some((group) => group.title.en === 'AI-assisted Engineering')).toBe(true);
     for (const group of expertise) {
       expect(group.items.length).toBeGreaterThan(0);
     }
+  });
+
+  it('positions AI-assisted work without junior framing', () => {
+    expect(ui.stats.find((s) => s.icon === 'ai')?.label.en).toBe('AI-assisted Engineering');
+    expect(ui.stats.find((s) => s.icon === 'ai')?.label.pt).toBe('Desenvolvimento assistido por IA');
+    expect(ui.hero.roles.en).toContain('AI-assisted Engineering');
+    expect(ui.hero.roles.pt).toContain('Desenvolvimento assistido por IA');
+    const focusAi = focusItems[0];
+    expect(focusAi?.title.en).toBe('AI Engineering');
+    expect(focusAi?.status.en).toBe('Deepening expertise');
+    expect(focusAi?.status.pt).toBe('Em aprofundamento');
+    const blob = `${focusAi?.description.en} ${focusAi?.description.pt}`.toLowerCase();
+    expect(blob).not.toMatch(/iniciante|básico|em evolução|growing|beginner/);
   });
 
   it('keeps focus items honest about status', () => {

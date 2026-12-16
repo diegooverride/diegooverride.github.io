@@ -23,7 +23,7 @@ export type ProjectItem = {
 export type ExpertiseGroup = {
   title: Record<Locale, string>;
   items: string[];
-  icon: 'backend' | 'frontend' | 'infra' | 'data' | 'architecture' | 'quality';
+  icon: 'backend' | 'frontend' | 'infra' | 'data' | 'architecture' | 'quality' | 'ai';
 };
 
 export type FocusItem = {
@@ -56,8 +56,8 @@ export const ui = {
     greeting: { en: 'Hello, I am', pt: 'Olá, eu sou' },
     badge: { en: 'Senior Software Engineer', pt: 'Senior Software Engineer' },
     roles: {
-      en: 'Full Stack · Architecture · AI Engineering',
-      pt: 'Full Stack · Arquitetura · Engenharia de IA',
+      en: 'Full Stack · Software Architecture · AI-assisted Engineering',
+      pt: 'Full Stack · Arquitetura de Software · Desenvolvimento assistido por IA',
     },
     sub: {
       en: 'Full stack software engineer with 13+ years building and evolving digital products and corporate solutions — from business needs to production delivery.',
@@ -86,7 +86,7 @@ export const ui = {
     },
     {
       icon: 'ai' as const,
-      label: { en: 'AI (growing)', pt: 'IA (em evolução)' },
+      label: { en: 'AI-assisted Engineering', pt: 'Desenvolvimento assistido por IA' },
     },
   ] satisfies StatItem[],
   expertise: {
@@ -225,6 +225,18 @@ export const expertise: ExpertiseGroup[] = [
     items: ['System design', 'Integrations', 'Cloud', 'Product delivery'],
   },
   {
+    title: { en: 'AI-assisted Engineering', pt: 'AI-assisted Engineering' },
+    icon: 'ai',
+    items: [
+      'AI Agents',
+      'Context Engineering',
+      'Skills',
+      'Prompt Engineering',
+      'AI-assisted Development',
+      'Engineering Workflows',
+    ],
+  },
+  {
     title: { en: 'Quality', pt: 'Qualidade' },
     icon: 'quality',
     items: ['Testing', 'Security collaboration', 'Maintainability'],
@@ -235,10 +247,10 @@ export const focusItems: FocusItem[] = [
   {
     title: { en: 'AI Engineering', pt: 'Engenharia de IA' },
     description: {
-      en: 'Building agents, human-in-the-loop workflows, and evaluation smoke tests — still early and hands-on.',
-      pt: 'Construindo agentes, fluxos com human-in-the-loop e evals — ainda no começo, com prática direta.',
+      en: 'Deepening my expertise in building AI-powered applications with LLMs, RAG, embeddings, agent orchestration, and automated evaluations.',
+      pt: 'Aprofundamento no desenvolvimento de aplicações inteligentes com LLMs, RAG, embeddings, orquestração de agentes e avaliações automatizadas.',
     },
-    status: { en: 'In progress', pt: 'Em andamento' },
+    status: { en: 'Deepening expertise', pt: 'Em aprofundamento' },
     tone: 'progress',
     icon: 'ai',
   },

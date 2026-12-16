@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { t, ui } from '../data/content';
+import footerLandscape from '../assets/footer-landscape.webp';
+import type { Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const alt = t(ui.landscape.label, locale);
+
+// Intrinsic size of the committed WebP (2× nearest-neighbor from 1024×341 source)
+const width = 2048;
+const height = 682;
+---
+
+<figure class="footer-landscape m-0 w-full overflow-hidden bg-footer-bar">
+  <Image
+    src={footerLandscape}
+    alt={alt}
+    width={width}
+    height={height}
+    widths={[640, 960, 1280, 1600, 2048]}
+    sizes="100vw"
+    loading="lazy"
+    decoding="async"
+    class="mx-auto block h-auto w-full"
+    style="image-rendering: pixelated;"
+  />
+</figure>

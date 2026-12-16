@@ -18,12 +18,17 @@
   --color-text-faint: #7a7b92;
   --color-accent: #6540a4;
   --color-accent-hover: #56368f;
+  --color-accent-secondary: #7950b2;
   --color-accent-soft: #a89acd;
   --color-accent-soft-bg: #ebe6f5;
   --color-accent-ring: #a89acd;
+  --color-deep-indigo: #443478;
+  --color-accent-pink: #d99acf;
+  --color-amber: #f4bb72;
+  --color-deep-blue: #303653;
   --color-heart: #c62828;
   --color-heart-empty: #ffffff;
-  --color-footer-bar: #3a3358;
+  --color-footer-bar: #281d40;
   --color-focus: #6540a4;
 
   /* Dark hero band (not a global dark theme) */

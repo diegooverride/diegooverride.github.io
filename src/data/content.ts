@@ -112,7 +112,13 @@ export const ui = {
     status: { en: 'Completed', pt: 'Concluído' },
   },
   focus: {
-    title: { en: 'Focus & growth (2027)', pt: 'Foco e evolução (2027)' },
+    title: { en: 'Next Chapter', pt: 'Próximos desafios' },
+  },
+  landscape: {
+    label: {
+      en: 'Panoramic pixel-art landscape of a developer’s journey',
+      pt: 'Paisagem panorâmica em pixel art da jornada do desenvolvedor',
+    },
   },
   contact: {
     title: { en: 'Contact', pt: 'Contato' },

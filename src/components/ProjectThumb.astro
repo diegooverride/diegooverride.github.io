@@ -12,7 +12,7 @@ const { kind, name } = Astro.props;
 {
   kind === 'event-driven' ? (
     <div
-      class="relative flex min-h-40 flex-col justify-between overflow-hidden bg-[#3a3358] p-4 md:min-h-full"
+      class="relative flex aspect-video min-h-36 flex-col justify-between overflow-hidden bg-deep-blue p-4 md:aspect-auto md:min-h-full"
       aria-hidden="true"
     >
       <div
@@ -60,7 +60,7 @@ const { kind, name } = Astro.props;
     </div>
   ) : (
     <div
-      class="relative flex min-h-40 flex-col justify-between overflow-hidden bg-[#3a3358] p-4 md:min-h-full"
+      class="relative flex aspect-video min-h-36 flex-col justify-between overflow-hidden bg-deep-blue p-4 md:aspect-auto md:min-h-full"
       aria-hidden="true"
     >
       <div

@@ -13,9 +13,30 @@ const { locale } = Astro.props;
 const cvHref = site.cvPdfHref;
 ---
 
-<section id="about" class="reveal" aria-labelledby="hero-name">
+<section id="about" class="relative reveal" aria-labelledby="hero-name">
+  <!-- Discrete pixel clouds at the edges (low opacity, no motion) -->
+  <svg
+    class="pointer-events-none absolute top-0 left-0 hidden h-16 w-28 opacity-[0.18] sm:block"
+    viewBox="0 0 56 32"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+  >
+    <rect x="8" y="14" width="28" height="6" fill="#d5cce4" />
+    <rect x="14" y="8" width="18" height="6" fill="#c5acef" />
+    <rect x="32" y="18" width="16" height="4" fill="#a89acd" />
+  </svg>
+  <svg
+    class="pointer-events-none absolute top-4 right-0 hidden h-14 w-32 opacity-[0.14] lg:block"
+    viewBox="0 0 64 28"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+  >
+    <rect x="12" y="12" width="36" height="6" fill="#d5cce4" />
+    <rect x="20" y="6" width="22" height="6" fill="#c5acef" />
+  </svg>
+
   <div
-    class="grid items-center gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.85fr)] lg:gap-8 xl:gap-10"
+    class="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.85fr)] lg:gap-8 xl:gap-10"
   >
     <div class="space-y-5">
       <Hearts locale={locale} tone="lavender" />

@@ -1,7 +1,6 @@
 ---
 import type { Locale } from '../data/site';
 import { focusItems, t, ui } from '../data/content';
-import SectionTitle from './SectionTitle.astro';
 
 interface Props {
   locale: Locale;
@@ -14,10 +13,20 @@ const icons = {
   distributed: `<svg viewBox="0 0 32 32" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="32" height="32" fill="#efedf6"/><rect x="4" y="4" width="8" height="8" fill="#6540a4"/><rect x="20" y="4" width="8" height="8" fill="#6540a4"/><rect x="12" y="20" width="8" height="8" fill="#51536b"/><rect x="8" y="8" width="2" height="14" fill="#a89acd"/><rect x="22" y="8" width="2" height="8" fill="#a89acd"/><rect x="10" y="14" width="12" height="2" fill="#a89acd"/></svg>`,
   dotnet: `<svg viewBox="0 0 32 32" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="32" height="32" fill="#ebe6f5"/><rect x="10" y="6" width="12" height="12" fill="#a89acd"/><rect x="6" y="10" width="4" height="4" fill="#6540a4"/><rect x="22" y="10" width="4" height="4" fill="#6540a4"/><rect x="10" y="18" width="4" height="4" fill="#6540a4"/><rect x="18" y="18" width="4" height="4" fill="#6540a4"/><rect x="14" y="22" width="4" height="4" fill="#51536b"/></svg>`,
 } as const;
+
+const flagIcon = `<svg viewBox="0 0 32 32" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="4" width="2" height="24" fill="#443478"/><rect x="8" y="5" width="14" height="10" fill="#6540a4"/><rect x="10" y="7" width="6" height="6" fill="#efedf6"/><rect x="11" y="9" width="4" height="2" fill="#6540a4"/></svg>`;
 ---
 
 <section class="reveal" aria-labelledby="focus-heading">
-  <SectionTitle id="focus-heading" title={t(ui.focus.title, locale)} />
+  <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <h2
+      id="focus-heading"
+      class="section-bar m-0 flex items-center gap-2 text-lg font-semibold tracking-tight text-text sm:text-xl"
+    >
+      <span class="inline-flex" set:html={flagIcon} />
+      {t(ui.focus.title, locale)}
+    </h2>
+  </div>
   <ul class="space-y-3" role="list">
     {
       focusItems.map((item) => (

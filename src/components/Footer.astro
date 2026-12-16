@@ -1,7 +1,7 @@
 ---
 import { site, type Locale } from '../data/site';
 import { t, ui } from '../data/content';
-import PixelLandscape from './PixelLandscape.astro';
+import FooterLandscape from './FooterLandscape.astro';
 import SkillIcons from './icons/SkillIcons.astro';
 
 interface Props {
@@ -12,27 +12,55 @@ const { locale } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-16">
-  <div class="overflow-hidden border-t border-border/70">
-    <PixelLandscape />
+<footer class="mt-10 sm:mt-14">
+  <!-- Soft lavender → journey terrain -->
+  <div
+    class="h-6 w-full bg-gradient-to-b from-transparent to-[#281d40]/15"
+    aria-hidden="true"
+  >
   </div>
-  <div class="bg-footer-bar text-white">
-    <div class="page-shell flex flex-col gap-3 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <p class="font-medium">
-          © {year}
-          {' '}
-          {site.name}
-        </p>
-        <p class="mt-0.5 text-xs text-white/70">{t(ui.footer.builtWith, locale)}</p>
-      </div>
-      <a
-        href="#main"
-        class="inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition-colors hover:text-white"
+
+  <div class="bg-footer-bar">
+    <FooterLandscape locale={locale} />
+
+    <div class="border-t border-white/10">
+      <div
+        class="page-shell flex flex-col gap-3 py-4 text-sm text-hero-muted sm:flex-row sm:items-center sm:justify-between"
       >
-        {t(ui.footer.backToTop, locale)}
-        <SkillIcons name="arrow-up" class="h-4 w-4" />
-      </a>
+        <div>
+          <p class="font-medium text-hero-text">
+            © {year}
+            {' '}
+            {site.name}
+          </p>
+          <p class="mt-0.5 text-xs text-hero-muted/80">{t(ui.footer.builtWith, locale)}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href={site.github}
+            class="text-sm font-medium text-hero-muted transition-colors hover:text-hero-highlight"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GitHub
+          </a>
+          <a
+            href={site.linkedin}
+            class="text-sm font-medium text-hero-muted transition-colors hover:text-hero-highlight"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="#main"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-hero-muted transition-colors hover:text-hero-text"
+          >
+            {t(ui.footer.backToTop, locale)}
+            <SkillIcons name="arrow-up" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </footer>

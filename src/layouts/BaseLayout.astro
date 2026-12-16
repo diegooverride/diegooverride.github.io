@@ -4,6 +4,7 @@ import { site, type Locale } from '../data/site';
 import { t, ui } from '../data/content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import HeroEdge from '../components/HeroEdge.astro';
 
 interface Props {
   locale: Locale;
@@ -29,7 +30,7 @@ const htmlLang = locale === 'en' ? 'en' : 'pt-BR';
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#E5E3F0" />
+    <meta name="theme-color" content="#302343" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={site.url + '/'} />
     <link rel="alternate" hreflang="pt-BR" href={site.url + '/pt/'} />
@@ -52,11 +53,19 @@ const htmlLang = locale === 'en' ? 'en' : 'pt-BR';
   <body class="min-h-screen">
     <a
       href="#main"
-      class="sr-only fixed top-3 left-3 z-50 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-white focus:not-sr-only"
+      class="sr-only fixed top-3 left-3 z-50 rounded-xl bg-hero-highlight px-3 py-2 text-sm font-medium text-hero focus:not-sr-only"
     >
       {t(ui.skipToContent, locale)}
     </a>
-    <Header locale={locale} alternatePath={alternatePath} />
+
+    <div class="bg-hero">
+      <Header locale={locale} alternatePath={alternatePath} />
+      <div class="page-shell pb-10 pt-8 sm:pb-12 sm:pt-10 lg:pb-14 lg:pt-12">
+        <slot name="hero" />
+      </div>
+      <HeroEdge />
+    </div>
+
     <main id="main">
       <slot />
     </main>

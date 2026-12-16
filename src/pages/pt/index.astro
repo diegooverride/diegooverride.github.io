@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroIntro from '../../components/HeroIntro.astro';
-import Stats from '../../components/Stats.astro';
 import Skills from '../../components/Skills.astro';
 import Projects from '../../components/Projects.astro';
 import Experience from '../../components/Experience.astro';
@@ -13,10 +12,9 @@ const locale = 'pt' as const;
 ---
 
 <BaseLayout locale={locale} path="/pt/">
-  <div class="page-shell space-y-12 py-8 sm:py-10 lg:space-y-14 lg:py-12">
-    <HeroIntro locale={locale} />
-    <Stats locale={locale} />
+  <HeroIntro slot="hero" locale={locale} />
 
+  <div class="page-shell space-y-12 py-10 sm:py-12 lg:space-y-14 lg:py-14">
     <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
       <Experience locale={locale} />
       <Skills locale={locale} />

@@ -1,0 +1,24 @@
+---
+---
+
+<!-- Discrete 16-bit pixel seam: dark hero → lavender body (no waves / neon) -->
+<div class="hero-edge" aria-hidden="true">
+  <svg class="block h-3 w-full" viewBox="0 0 1280 12" preserveAspectRatio="none" shape-rendering="crispEdges">
+    <rect width="1280" height="12" fill="#302343" />
+    <g fill="#e5e3f0">
+      <rect x="0" y="8" width="1280" height="4" />
+      {
+        Array.from({ length: 80 }, (_, i) => (
+          <rect x={i * 16} y={i % 2 === 0 ? 4 : 6} width="16" height={i % 2 === 0 ? 4 : 2} />
+        ))
+      }
+    </g>
+    <g fill="#a89acd">
+      {
+        Array.from({ length: 40 }, (_, i) => (
+          <rect x={i * 32 + 8} y="2" width="4" height="2" />
+        ))
+      }
+    </g>
+  </svg>
+</div>

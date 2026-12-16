@@ -20,20 +20,20 @@ const otherLang = locale === 'en' ? 'PT' : 'EN';
 const currentLang = locale === 'en' ? 'EN' : 'PT';
 ---
 
-<header class="sticky top-0 z-40 border-b border-border/80 bg-bg-soft/85 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-hero-muted/20 bg-hero/90 backdrop-blur-md">
   <div class="page-shell flex items-center justify-between gap-4 py-3">
     <a href={homeHref} class="group flex min-w-0 items-center gap-2.5">
       <span
-        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-soft"
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-hero-highlight text-hero shadow-soft"
         aria-hidden="true"
       >
         <SkillIcons name="controller" class="h-5 w-5" />
       </span>
       <span class="min-w-0 leading-tight">
-        <span class="block truncate text-sm font-semibold text-text sm:text-base">
+        <span class="block truncate text-sm font-semibold text-hero-text sm:text-base">
           {site.brandLine}
         </span>
-        <span class="block truncate text-[11px] text-text-muted sm:text-xs">
+        <span class="block truncate text-[11px] text-hero-muted sm:text-xs">
           {t(ui.brandRole, locale)}
         </span>
       </span>
@@ -47,8 +47,8 @@ const currentLang = locale === 'en' ? 'EN' : 'PT';
             class:list={[
               'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
               item.current
-                ? 'text-accent underline decoration-2 underline-offset-8'
-                : 'text-text-muted hover:bg-accent-soft-bg hover:text-accent',
+                ? 'text-hero-highlight underline decoration-2 underline-offset-8'
+                : 'text-hero-muted hover:bg-white/5 hover:text-hero-text',
             ]}
             aria-current={item.current ? 'page' : undefined}
           >
@@ -61,30 +61,30 @@ const currentLang = locale === 'en' ? 'EN' : 'PT';
     <div class="flex items-center gap-2">
       <a
         href={alternatePath}
-        class="inline-flex items-center gap-1 rounded-xl border border-border bg-surface px-2.5 py-2 text-xs font-semibold tracking-wide text-text-muted shadow-soft transition-colors hover:border-accent-ring hover:text-accent"
+        class="inline-flex items-center gap-1 rounded-xl border border-hero-muted/35 bg-transparent px-2.5 py-2 text-xs font-semibold tracking-wide text-hero-muted transition-colors hover:border-hero-highlight hover:text-hero-highlight"
         hreflang={locale === 'en' ? 'pt-BR' : 'en'}
         lang={locale === 'en' ? 'pt-BR' : 'en'}
         aria-label={`${t(ui.langLabel, locale)}: ${currentLang}`}
       >
         <span aria-hidden="true">{currentLang}</span>
-        <span class="text-text-faint">▾</span>
+        <span class="text-hero-muted/70">▾</span>
         <span class="sr-only">{otherLang}</span>
       </a>
 
-      <a href="#contact" class="btn-primary hidden sm:inline-flex">
+      <a href="#contact" class="btn-hero-primary hidden sm:inline-flex !py-2">
         <SkillIcons name="mail" class="h-4 w-4" />
         {t(ui.nav.contact, locale)}
       </a>
 
       <details class="relative md:hidden">
         <summary
-          class="list-none rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold uppercase tracking-wide text-text-muted shadow-soft"
+          class="list-none rounded-xl border border-hero-muted/35 bg-transparent px-3 py-2 text-xs font-semibold uppercase tracking-wide text-hero-muted"
           aria-label={t(ui.openMenu, locale)}
         >
           Menu
         </summary>
         <div
-          class="absolute right-0 mt-2 w-52 rounded-2xl border border-border bg-surface p-2 shadow-card"
+          class="absolute right-0 mt-2 w-52 rounded-2xl border border-hero-muted/30 bg-hero p-2 shadow-card"
           role="navigation"
           aria-label="Mobile"
         >
@@ -92,7 +92,7 @@ const currentLang = locale === 'en' ? 'EN' : 'PT';
             nav.map((item) => (
               <a
                 href={item.href}
-                class="block rounded-xl px-3 py-2 text-sm text-text-muted hover:bg-accent-soft-bg hover:text-accent"
+                class="block rounded-xl px-3 py-2 text-sm text-hero-muted hover:bg-white/5 hover:text-hero-text"
               >
                 {item.label}
               </a>
@@ -100,7 +100,7 @@ const currentLang = locale === 'en' ? 'EN' : 'PT';
           }
           <a
             href="#contact"
-            class="mt-1 block rounded-xl bg-accent px-3 py-2 text-sm font-medium text-white"
+            class="mt-1 block rounded-xl bg-hero-highlight px-3 py-2 text-sm font-medium text-hero"
           >
             {t(ui.nav.contact, locale)}
           </a>

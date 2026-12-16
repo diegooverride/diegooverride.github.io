@@ -6,9 +6,14 @@ interface Props {
   locale: Locale;
   filled?: number;
   total?: number;
+  /** Lavender hearts for dark hero (default). */
+  tone?: 'lavender' | 'classic';
 }
 
-const { locale, filled = 2, total = 3 } = Astro.props;
+const { locale, filled = 2, total = 3, tone = 'lavender' } = Astro.props;
+const filledColor = tone === 'lavender' ? '#c5acef' : 'var(--color-heart)';
+const emptyColor = tone === 'lavender' ? 'transparent' : 'var(--color-heart-empty)';
+const edgeColor = tone === 'lavender' ? '#a89acd' : 'var(--color-heart)';
 ---
 
 <div
@@ -19,8 +24,7 @@ const { locale, filled = 2, total = 3 } = Astro.props;
   {
     Array.from({ length: total }).map((_, index) => {
       const isFilled = index < filled;
-      const fill = isFilled ? 'var(--color-heart)' : 'var(--color-heart-empty)';
-      const edge = 'var(--color-heart)';
+      const fill = isFilled ? filledColor : emptyColor;
       return (
         <svg
           class="h-5 w-5"
@@ -28,8 +32,7 @@ const { locale, filled = 2, total = 3 } = Astro.props;
           shape-rendering="crispEdges"
           aria-hidden="true"
         >
-          {/* outline */}
-          <g fill={edge}>
+          <g fill={edgeColor}>
             <rect x="2" y="3" width="2" height="1" />
             <rect x="4" y="2" width="3" height="1" />
             <rect x="9" y="2" width="3" height="1" />
@@ -44,7 +47,6 @@ const { locale, filled = 2, total = 3 } = Astro.props;
             <rect x="10" y="12" width="1" height="2" />
             <rect x="7" y="14" width="2" height="1" />
           </g>
-          {/* fill */}
           <g fill={fill}>
             <rect x="4" y="3" width="3" height="1" />
             <rect x="9" y="3" width="3" height="1" />

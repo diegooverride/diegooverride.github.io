@@ -25,6 +25,12 @@
   --color-heart-empty: #ffffff;
   --color-footer-bar: #3a3358;
   --color-focus: #6540a4;
+
+  /* Dark hero band (not a global dark theme) */
+  --color-hero: #302343;
+  --color-hero-text: #f4effb;
+  --color-hero-muted: #d5cce4;
+  --color-hero-highlight: #c5acef;
   --shadow-card: 0 6px 20px rgb(41 38 59 / 0.06);
   --shadow-soft: 0 3px 12px rgb(41 38 59 / 0.05);
   --radius-card: 0.875rem;
@@ -111,6 +117,18 @@
 
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-soft px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-accent hover:bg-accent-soft-bg hover:text-accent;
+  }
+
+  .btn-hero-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-hero-highlight px-4 py-2.5 text-sm font-semibold text-hero transition-colors hover:bg-hero-muted;
+  }
+
+  .btn-hero-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-hero-muted/50 bg-transparent px-4 py-2.5 text-sm font-medium text-hero-text transition-colors hover:border-hero-highlight hover:bg-white/5 hover:text-hero-highlight;
+  }
+
+  .btn-hero-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-hero-muted underline-offset-4 transition-colors hover:text-hero-highlight hover:underline;
   }
 
   .pill {

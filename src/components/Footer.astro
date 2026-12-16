@@ -1,0 +1,24 @@
+---
+import { site, type Locale } from '../data/site';
+import { t, ui } from '../data/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-border-subtle mt-24 border-t">
+  <div
+    class="text-text-faint mx-auto flex max-w-5xl flex-col gap-3 px-5 py-10 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6"
+  >
+    <p>
+      © {year}
+      {' '}
+      {site.name}
+    </p>
+    <p>{t(ui.footer.builtWith, locale)}</p>
+  </div>
+</footer>

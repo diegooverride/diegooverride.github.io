@@ -1,0 +1,41 @@
+---
+import type { Locale } from '../data/site';
+import { expertise, t, ui } from '../data/content';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section
+  id="expertise"
+  class="mx-auto max-w-5xl px-5 py-20 sm:px-6"
+  aria-labelledby="expertise-heading"
+>
+  <SectionHeading
+    id="expertise-heading"
+    title={t(ui.expertise.title, locale)}
+    subtitle={t(ui.expertise.subtitle, locale)}
+  />
+  <div class="grid gap-8 sm:grid-cols-2">
+    {
+      expertise.map((group) => (
+        <div>
+          <h3 class="text-text mb-3 text-sm font-medium tracking-wide uppercase">
+            {t(group.title, locale)}
+          </h3>
+          <ul class="flex flex-wrap gap-2" role="list">
+            {group.items.map((item) => (
+              <li class="border-border-subtle bg-surface/60 text-text-muted rounded-md border px-2.5 py-1 text-sm">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

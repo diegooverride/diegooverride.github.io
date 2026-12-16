@@ -1,0 +1,74 @@
+---
+import type { Locale } from '../data/site';
+import { projects, t, ui } from '../data/content';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section
+  id="projects"
+  class="mx-auto max-w-5xl px-5 py-20 sm:px-6"
+  aria-labelledby="projects-heading"
+>
+  <SectionHeading
+    id="projects-heading"
+    title={t(ui.projects.title, locale)}
+    subtitle={t(ui.projects.subtitle, locale)}
+  />
+  <ul class="grid gap-4 md:grid-cols-1" role="list">
+    {
+      projects.map((project) => (
+        <li class="border-border bg-bg-elevated/80 hover:border-text-faint rounded-xl border p-6 transition-colors">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div class="max-w-3xl">
+              <h3 class="text-lg font-medium tracking-tight">
+                <a
+                  href={project.href}
+                  class="hover:text-text-muted transition-colors"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {project.name}
+                  <span class="sr-only"> (GitHub)</span>
+                </a>
+              </h3>
+              <p class="text-text-muted mt-2 text-base leading-relaxed text-pretty">
+                {t(project.description, locale)}
+              </p>
+              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tech">
+                {project.tags.map((tag) => (
+                  <li class="text-text-faint font-mono text-xs tracking-wide">{tag}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-2 sm:flex-col sm:items-end">
+              <a
+                href={project.href}
+                class="border-border text-text-muted hover:border-text-faint hover:text-text inline-flex items-center rounded-md border px-3 py-1.5 text-sm transition-colors"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t(ui.projects.viewRepo, locale)}
+              </a>
+              {project.liveHref ? (
+                <a
+                  href={project.liveHref}
+                  class="border-border text-text-muted hover:border-text-faint hover:text-text inline-flex items-center rounded-md border px-3 py-1.5 text-sm transition-colors"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {t(ui.projects.viewLive, locale)}
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

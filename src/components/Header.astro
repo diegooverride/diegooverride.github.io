@@ -1,0 +1,91 @@
+---
+import { site, type Locale } from '../data/site';
+import { t, ui } from '../data/content';
+
+interface Props {
+  locale: Locale;
+  alternatePath: string;
+}
+
+const { locale, alternatePath } = Astro.props;
+const nav = [
+  { href: '#about', label: t(ui.nav.about, locale) },
+  { href: '#experience', label: t(ui.nav.experience, locale) },
+  { href: '#expertise', label: t(ui.nav.expertise, locale) },
+  { href: '#projects', label: t(ui.nav.projects, locale) },
+  { href: '#education', label: t(ui.nav.education, locale) },
+  { href: '#contact', label: t(ui.nav.contact, locale) },
+];
+const otherLang = locale === 'en' ? 'PT' : 'EN';
+---
+
+<header
+  class="border-border-subtle/80 bg-bg/70 sticky top-0 z-40 border-b backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-6">
+    <a
+      href={locale === 'en' ? '/' : '/pt/'}
+      class="font-medium tracking-tight text-text transition-opacity hover:opacity-80"
+    >
+      {site.shortName}
+    </a>
+
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="text-text-muted hover:text-text text-sm transition-colors"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={alternatePath}
+        class="border-border text-text-muted hover:border-text-faint hover:text-text rounded-md border px-2.5 py-1 text-xs font-medium tracking-wide uppercase transition-colors"
+        hreflang={locale === 'en' ? 'pt-BR' : 'en'}
+        lang={locale === 'en' ? 'pt-BR' : 'en'}
+        aria-label={t(ui.langLabel, locale)}
+      >
+        {otherLang}
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <a
+        href={alternatePath}
+        class="border-border text-text-muted hover:text-text rounded-md border px-2.5 py-1 text-xs font-medium tracking-wide uppercase"
+        hreflang={locale === 'en' ? 'pt-BR' : 'en'}
+        lang={locale === 'en' ? 'pt-BR' : 'en'}
+        aria-label={t(ui.langLabel, locale)}
+      >
+        {otherLang}
+      </a>
+      <details class="relative">
+        <summary
+          class="border-border text-text-muted hover:text-text list-none rounded-md border px-2.5 py-1 text-xs font-medium tracking-wide uppercase"
+          aria-label={t(ui.openMenu, locale)}
+        >
+          Menu
+        </summary>
+        <div
+          class="border-border bg-bg-elevated absolute right-0 mt-2 w-48 rounded-lg border p-2 shadow-xl"
+          role="navigation"
+          aria-label="Mobile"
+        >
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class="text-text-muted hover:bg-surface hover:text-text block rounded-md px-3 py-2 text-sm"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

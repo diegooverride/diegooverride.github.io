@@ -1,0 +1,18 @@
+---
+import type { Locale } from '../data/site';
+import { t, ui } from '../data/content';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section id="about" class="mx-auto max-w-5xl px-5 py-20 sm:px-6" aria-labelledby="about-heading">
+  <SectionHeading id="about-heading" title={t(ui.about.title, locale)} />
+  <p class="text-text-muted max-w-3xl text-lg leading-relaxed text-pretty">
+    {t(ui.about.body, locale)}
+  </p>
+</section>

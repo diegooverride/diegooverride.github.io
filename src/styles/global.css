@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-bg: #0a0a0b;
+  --color-bg-elevated: #111113;
+  --color-surface: #16161a;
+  --color-border: #27272a;
+  --color-border-subtle: #1c1c1f;
+  --color-text: #ececef;
+  --color-text-muted: #a1a1aa;
+  --color-text-faint: #71717a;
+  --color-accent: #e4e4e7;
+  --color-accent-soft: #a78bfa;
+  --color-focus: #93c5fd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgb(39 39 42 / 0.45), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgb(24 24 27 / 0.8), transparent),
+      linear-gradient(to bottom, #0a0a0b, #0a0a0b);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  ::selection {
+    background: rgb(228 228 231 / 0.2);
+  }
+}
+
+@layer utilities {
+  .reveal {
+    animation: reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .reveal-delay-1 {
+    animation-delay: 0.08s;
+  }
+
+  .reveal-delay-2 {
+    animation-delay: 0.16s;
+  }
+
+  .reveal-delay-3 {
+    animation-delay: 0.24s;
+  }
+
+  .grid-fade {
+    background-image:
+      linear-gradient(to right, rgb(39 39 42 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(39 39 42 / 0.35) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

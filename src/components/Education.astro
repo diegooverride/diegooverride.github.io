@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../data/site';
+import { t, ui } from '../data/content';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section
+  id="education"
+  class="mx-auto max-w-5xl px-5 py-20 sm:px-6"
+  aria-labelledby="education-heading"
+>
+  <SectionHeading id="education-heading" title={t(ui.education.title, locale)} />
+  <div class="max-w-2xl">
+    <h3 class="text-lg font-medium tracking-tight">{t(ui.education.degree, locale)}</h3>
+    <p class="text-text-muted mt-1">{ui.education.school}</p>
+    <p class="text-text-faint mt-1 font-mono text-sm">{ui.education.period}</p>
+  </div>
+</section>

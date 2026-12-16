@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import Experience from '../../components/Experience.astro';
+import Expertise from '../../components/Expertise.astro';
+import Projects from '../../components/Projects.astro';
+import Education from '../../components/Education.astro';
+import Contact from '../../components/Contact.astro';
+
+const locale = 'pt' as const;
+---
+
+<BaseLayout locale={locale} path="/pt/">
+  <Hero locale={locale} />
+  <About locale={locale} />
+  <Experience locale={locale} />
+  <Expertise locale={locale} />
+  <Projects locale={locale} />
+  <Education locale={locale} />
+  <Contact locale={locale} />
+</BaseLayout>

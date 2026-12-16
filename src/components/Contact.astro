@@ -1,0 +1,67 @@
+---
+import { site, type Locale } from '../data/site';
+import { t, ui } from '../data/content';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const links = [
+  {
+    label: t(ui.contact.email, locale),
+    href: `mailto:${site.email}`,
+    value: site.email,
+  },
+  {
+    label: t(ui.contact.linkedin, locale),
+    href: site.linkedin,
+    value: 'linkedin.com/in/diego-override',
+    external: true,
+  },
+  {
+    label: t(ui.contact.github, locale),
+    href: site.github,
+    value: 'github.com/diegooverride',
+    external: true,
+  },
+  {
+    label: t(ui.contact.phone, locale),
+    href: site.phoneHref,
+    value: site.phone,
+  },
+];
+---
+
+<section
+  id="contact"
+  class="mx-auto max-w-5xl px-5 py-20 sm:px-6"
+  aria-labelledby="contact-heading"
+>
+  <SectionHeading
+    id="contact-heading"
+    title={t(ui.contact.title, locale)}
+    subtitle={t(ui.contact.subtitle, locale)}
+  />
+  <ul class="grid gap-3 sm:grid-cols-2" role="list">
+    {
+      links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="border-border bg-bg-elevated/60 hover:border-text-faint group block rounded-xl border p-5 transition-colors"
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            target={link.external ? '_blank' : undefined}
+          >
+            <span class="text-text-faint text-xs tracking-wide uppercase">{link.label}</span>
+            <span class="text-text group-hover:text-text-muted mt-2 block text-base font-medium transition-colors">
+              {link.value}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

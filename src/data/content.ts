@@ -66,7 +66,6 @@ export const ui = {
     github: { en: 'GitHub', pt: 'GitHub' },
     linkedin: { en: 'LinkedIn', pt: 'LinkedIn' },
     downloadCv: { en: 'Download CV', pt: 'Baixar currículo' },
-    heartsLabel: { en: 'Energy', pt: 'Energia' },
   },
   stats: [
     {

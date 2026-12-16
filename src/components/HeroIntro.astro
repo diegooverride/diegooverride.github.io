@@ -1,7 +1,6 @@
 ---
 import { site, type Locale } from '../data/site';
 import { t, ui } from '../data/content';
-import Hearts from './Hearts.astro';
 import SkillIcons from './icons/SkillIcons.astro';
 import ProfilePhoto from './ProfilePhoto.astro';
 
@@ -47,9 +46,6 @@ const cvHref = site.cvPdfHref;
         >
           {site.name}
         </h1>
-        <div class="mt-2.5">
-          <Hearts locale={locale} tone="lavender" />
-        </div>
 
         <div class="mt-4">
           <span
@@ -103,19 +99,19 @@ const cvHref = site.cvPdfHref;
     </div>
   </div>
 
-  <!-- Integrated indicators: more presence, full-width, vertical dividers -->
+  <!-- Integrated indicators: stronger presence, full-width, vertical dividers -->
   <ul
-    class="mt-8 grid w-full grid-cols-1 border-t border-hero-muted/25 pt-6 sm:mt-9 sm:grid-cols-4 sm:items-stretch sm:pt-7"
+    class="mt-8 grid w-full grid-cols-1 border-t border-hero-muted/25 pt-7 sm:mt-10 sm:grid-cols-4 sm:items-stretch sm:pt-8"
     role="list"
     aria-label={locale === 'en' ? 'Highlights' : 'Destaques'}
   >
     {
       ui.stats.map((stat) => (
-        <li class="flex min-h-[4.25rem] items-center gap-3.5 border-b border-hero-muted/20 py-4 last:border-b-0 sm:min-h-[5rem] sm:border-b-0 sm:border-l sm:border-hero-muted/25 sm:px-4 sm:py-3.5 first:sm:border-l-0 first:sm:pl-0 last:sm:pr-0 md:gap-4 md:px-5">
+        <li class="flex min-h-[5rem] items-center gap-4 border-b border-hero-muted/20 py-5 last:border-b-0 sm:min-h-[5.75rem] sm:border-b-0 sm:border-l sm:border-hero-muted/25 sm:px-4 sm:py-4 first:sm:border-l-0 first:sm:pl-0 last:sm:pr-0 md:gap-5 md:px-5">
           <span class="shrink-0 text-hero-highlight" aria-hidden="true">
-            <SkillIcons name={stat.icon} class="h-6 w-6" />
+            <SkillIcons name={stat.icon} class="h-7 w-7 sm:h-8 sm:w-8" />
           </span>
-          <span class="text-sm font-medium leading-snug text-hero-muted sm:text-[0.95rem] sm:leading-snug">
+          <span class="text-base font-semibold leading-snug text-hero-muted sm:text-[1.05rem] sm:leading-snug">
             {t(stat.label, locale)}
           </span>
         </li>

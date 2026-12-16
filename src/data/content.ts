@@ -13,69 +13,86 @@ export type ProjectItem = {
   href: string;
   liveHref?: string;
   tags: string[];
+  status: Record<Locale, string>;
   description: Record<Locale, string>;
 };
 
 export type ExpertiseGroup = {
   title: Record<Locale, string>;
   items: string[];
+  icon: 'backend' | 'frontend' | 'infra' | 'data' | 'architecture' | 'quality';
+};
+
+export type FocusItem = {
+  title: Record<Locale, string>;
+  description: Record<Locale, string>;
+  status: Record<Locale, string>;
+  tone: 'progress' | 'planned';
+  icon: 'ai' | 'distributed' | 'dotnet';
+};
+
+export type StatItem = {
+  label: Record<Locale, string>;
+  icon: 'years' | 'fullstack' | 'architecture' | 'ai';
 };
 
 export const ui = {
   skipToContent: { en: 'Skip to content', pt: 'Ir para o conteúdo' },
   nav: {
+    home: { en: 'Home', pt: 'Início' },
     about: { en: 'About', pt: 'Sobre' },
     experience: { en: 'Experience', pt: 'Experiência' },
-    expertise: { en: 'Expertise', pt: 'Competências' },
     projects: { en: 'Projects', pt: 'Projetos' },
-    education: { en: 'Education', pt: 'Formação' },
     contact: { en: 'Contact', pt: 'Contato' },
   },
   langLabel: { en: 'Language', pt: 'Idioma' },
   openMenu: { en: 'Open menu', pt: 'Abrir menu' },
   closeMenu: { en: 'Close menu', pt: 'Fechar menu' },
+  brandRole: { en: 'Senior Software Engineer', pt: 'Senior Software Engineer' },
   hero: {
-    role: { en: 'Software Engineer · Full Stack', pt: 'Engenheiro de Software · Full Stack' },
-    headline: {
-      en: 'Building reliable digital products end to end.',
-      pt: 'Construindo produtos digitais confiáveis de ponta a ponta.',
+    greeting: { en: 'Hello, I am', pt: 'Olá, eu sou' },
+    badge: { en: 'Senior Software Engineer', pt: 'Senior Software Engineer' },
+    roles: {
+      en: 'Full Stack · Architecture · AI Engineering',
+      pt: 'Full Stack · Arquitetura · Engenharia de IA',
     },
     sub: {
-      en: '13+ years from business needs to production — backend, frontend, integrations, cloud, and architecture decisions.',
-      pt: 'Mais de 13 anos do entendimento do negócio à produção — backend, frontend, integrações, nuvem e decisões de arquitetura.',
+      en: 'Full stack software engineer with 13+ years building and evolving digital products and corporate solutions — from business needs to production delivery.',
+      pt: 'Engenheiro de software full stack com mais de 13 anos de experiência no desenvolvimento e evolução de produtos digitais e soluções corporativas — do entendimento do negócio à entrega em produção.',
     },
-    ctaProjects: { en: 'View projects', pt: 'Ver projetos' },
-    ctaContact: { en: 'Get in touch', pt: 'Fale comigo' },
+    github: { en: 'GitHub', pt: 'GitHub' },
+    linkedin: { en: 'LinkedIn', pt: 'LinkedIn' },
+    heartsLabel: { en: 'Energy', pt: 'Energia' },
   },
-  about: {
-    title: { en: 'About', pt: 'Sobre' },
-    body: {
-      en: 'Full stack software engineer focused on technical quality, scalability, and business value. I work across the product lifecycle — understanding requirements, designing solutions, shipping to production, and iterating with care.',
-      pt: 'Engenheiro de software full stack com foco em qualidade técnica, escalabilidade e valor para o negócio. Atuo do entendimento das necessidades à entrega em produção, com experiência em backend, frontend, integrações, computação em nuvem e decisões de arquitetura.',
+  stats: [
+    {
+      icon: 'years' as const,
+      label: { en: '13+ years of experience', pt: '13+ anos de experiência' },
     },
-  },
-  experience: {
-    title: { en: 'Experience', pt: 'Experiência' },
-    subtitle: {
-      en: 'Roles and scope as listed on my CV — no inflated metrics.',
-      pt: 'Cargos e escopo conforme o CV — sem métricas inventadas.',
+    {
+      icon: 'fullstack' as const,
+      label: { en: 'Full Stack', pt: 'Full Stack' },
     },
-  },
+    {
+      icon: 'architecture' as const,
+      label: { en: 'Architecture', pt: 'Arquitetura' },
+    },
+    {
+      icon: 'ai' as const,
+      label: { en: 'AI Engineering (growing)', pt: 'Engenharia de IA (em evolução)' },
+    },
+  ] satisfies StatItem[],
   expertise: {
-    title: { en: 'Expertise', pt: 'Competências' },
-    subtitle: {
-      en: 'Stack breadth with different depth per area.',
-      pt: 'Amplitude de stack com profundidade diferente por área.',
-    },
+    title: { en: 'Core skills', pt: 'Principais competências' },
   },
   projects: {
-    title: { en: 'Engineering projects', pt: 'Projetos de engenharia' },
-    subtitle: {
-      en: 'Public repositories you can clone and inspect.',
-      pt: 'Repositórios públicos para clonar e inspecionar.',
-    },
-    viewRepo: { en: 'View repository', pt: 'Ver repositório' },
+    title: { en: 'Featured projects', pt: 'Projetos em destaque' },
+    viewAll: { en: 'View all projects', pt: 'Ver todos os projetos' },
+    viewRepo: { en: 'Repository', pt: 'Repositório' },
     viewLive: { en: 'Live site', pt: 'Site ao vivo' },
+  },
+  experience: {
+    title: { en: 'Professional experience', pt: 'Experiência profissional' },
   },
   education: {
     title: { en: 'Education', pt: 'Formação' },
@@ -85,6 +102,10 @@ export const ui = {
     },
     school: 'Centro Universitário Capital',
     period: '2009–2013',
+    status: { en: 'Completed', pt: 'Concluído' },
+  },
+  focus: {
+    title: { en: 'Focus & growth (2027)', pt: 'Foco e evolução (2027)' },
   },
   contact: {
     title: { en: 'Contact', pt: 'Contato' },
@@ -95,12 +116,18 @@ export const ui = {
     email: { en: 'Email', pt: 'E-mail' },
     linkedin: { en: 'LinkedIn', pt: 'LinkedIn' },
     github: { en: 'GitHub', pt: 'GitHub' },
-    phone: { en: 'Phone', pt: 'Telefone' },
   },
   footer: {
+    backToTop: { en: 'Back to top', pt: 'Voltar ao topo' },
     builtWith: {
       en: 'Personal hiring portfolio. Built with Astro.',
       pt: 'Portfólio pessoal para candidaturas. Feito com Astro.',
+    },
+  },
+  avatar: {
+    label: {
+      en: 'Original pixel-art scene of a developer with glasses and a beard at a desk',
+      pt: 'Cena em pixel art original de um desenvolvedor de óculos e barba no escritório',
     },
   },
 } as const;
@@ -161,19 +188,66 @@ export const experience: ExperienceItem[] = [
 export const expertise: ExpertiseGroup[] = [
   {
     title: { en: 'Backend', pt: 'Backend' },
-    items: ['Node.js', 'TypeScript', 'JavaScript', 'NestJS', 'C#', 'PHP', 'Python', 'Elixir'],
+    icon: 'backend',
+    items: ['Node.js', 'TypeScript', 'NestJS', 'C#', 'PHP'],
   },
   {
     title: { en: 'Frontend', pt: 'Frontend' },
-    items: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS'],
+    icon: 'frontend',
+    items: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind'],
+  },
+  {
+    title: { en: 'Infrastructure', pt: 'Infraestrutura' },
+    icon: 'infra',
+    items: ['Docker', 'GCP', 'Nginx', 'CI/CD', 'Git'],
   },
   {
     title: { en: 'Data', pt: 'Dados' },
+    icon: 'data',
     items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'],
   },
   {
-    title: { en: 'Cloud & DevOps', pt: 'Cloud e DevOps' },
-    items: ['Google Cloud Platform (GCP)', 'Docker', 'Nginx', 'Git', 'CI/CD'],
+    title: { en: 'Architecture', pt: 'Arquitetura' },
+    icon: 'architecture',
+    items: ['System design', 'Integrations', 'Cloud', 'Product delivery'],
+  },
+  {
+    title: { en: 'Quality', pt: 'Qualidade' },
+    icon: 'quality',
+    items: ['Testing', 'Security collaboration', 'Maintainability'],
+  },
+];
+
+export const focusItems: FocusItem[] = [
+  {
+    title: { en: 'AI Engineering', pt: 'Engenharia de IA' },
+    description: {
+      en: 'Agents, HITL workflows, and evals — growing craft, not inflated tenure.',
+      pt: 'Agentes, fluxos HITL e evals — craft em evolução, sem tenure inflada.',
+    },
+    status: { en: 'In progress', pt: 'Em andamento' },
+    tone: 'progress',
+    icon: 'ai',
+  },
+  {
+    title: { en: 'Distributed systems', pt: 'Sistemas distribuídos' },
+    description: {
+      en: 'Deeper reliability patterns around messaging, outbox, and idempotency.',
+      pt: 'Aprofundar padrões de confiabilidade com mensageria, outbox e idempotência.',
+    },
+    status: { en: 'Planned', pt: 'Planejado' },
+    tone: 'planned',
+    icon: 'distributed',
+  },
+  {
+    title: { en: 'C# and .NET', pt: 'C# e .NET' },
+    description: {
+      en: 'Expand existing C# experience into stronger .NET product work.',
+      pt: 'Expandir a experiência atual em C# para mais produto em .NET.',
+    },
+    status: { en: 'Planned', pt: 'Planejado' },
+    tone: 'planned',
+    icon: 'dotnet',
   },
 ];
 
@@ -182,6 +256,7 @@ export const projects: ProjectItem[] = [
     name: 'event-driven-order-platform',
     href: 'https://github.com/diegooverride/event-driven-order-platform',
     tags: ['NestJS', 'Kafka', 'Outbox', 'PostgreSQL'],
+    status: { en: 'Public MVP', pt: 'MVP público' },
     description: {
       en: 'Event-driven order processing: create order → transactional outbox → Kafka → idempotent consumer → retry + DLQ. Interview-defensible reliability path.',
       pt: 'Processamento de pedidos event-driven: criar pedido → outbox transacional → Kafka → consumer idempotente → retry + DLQ. Caminho de confiabilidade defensável em entrevista.',
@@ -191,6 +266,7 @@ export const projects: ProjectItem[] = [
     name: 'ai-engineering-agents',
     href: 'https://github.com/diegooverride/ai-engineering-agents',
     tags: ['NestJS', 'Agents', 'HITL', 'Evals'],
+    status: { en: 'Craft demo', pt: 'Demo de craft' },
     description: {
       en: 'AI-assisted engineering agents with specialized roles, stub tools, structured outputs, human-in-the-loop, and eval smoke tests — craft demo, not inflated AI tenure.',
       pt: 'Agentes de engenharia assistidos por IA com papéis especializados, tools stub, saídas estruturadas, human-in-the-loop e evals — demo de craft, sem tenure de IA inflada.',
@@ -201,6 +277,7 @@ export const projects: ProjectItem[] = [
     href: 'https://github.com/diegooverride/override-site',
     liveHref: 'https://override.dev.br',
     tags: ['Next.js', 'Tailwind', 'SMTP'],
+    status: { en: 'Shipped product site', pt: 'Site de produto publicado' },
     description: {
       en: 'Public product site (Next.js) with contact flow over SMTP — treated here as a shipped engineering artifact, not a company pitch.',
       pt: 'Site de produto público (Next.js) com formulário de contato via SMTP — tratado aqui como artefato de engenharia entregue, não como pitch comercial.',

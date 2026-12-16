@@ -1,0 +1,29 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  actionHref?: string;
+  actionLabel?: string;
+}
+
+const { id, title, actionHref, actionLabel } = Astro.props;
+---
+
+<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+  <h2 id={id} class="section-bar m-0 text-lg font-semibold tracking-tight text-text sm:text-xl">
+    {title}
+  </h2>
+  {
+    actionHref && actionLabel ? (
+      <a
+        href={actionHref}
+        class="text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+        rel={actionHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+        target={actionHref.startsWith('http') ? '_blank' : undefined}
+      >
+        {actionLabel}
+        <span aria-hidden="true"> →</span>
+      </a>
+    ) : null
+  }
+</div>

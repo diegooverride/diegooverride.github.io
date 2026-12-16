@@ -1,6 +1,8 @@
 ---
 import { site, type Locale } from '../data/site';
 import { t, ui } from '../data/content';
+import PixelLandscape from './PixelLandscape.astro';
+import SkillIcons from './icons/SkillIcons.astro';
 
 interface Props {
   locale: Locale;
@@ -10,15 +12,29 @@ const { locale } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-border-subtle mt-24 border-t">
-  <div
-    class="text-text-faint mx-auto flex max-w-5xl flex-col gap-3 px-5 py-10 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6"
-  >
-    <p>
-      © {year}
-      {' '}
-      {site.name}
-    </p>
-    <p>{t(ui.footer.builtWith, locale)}</p>
+<footer class="mt-16">
+  <div class="overflow-hidden border-t border-border/70">
+    <PixelLandscape />
+  </div>
+  <div class="bg-footer-bar text-white">
+    <div
+      class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
+    >
+      <div>
+        <p class="font-medium">
+          © {year}
+          {' '}
+          {site.name}
+        </p>
+        <p class="mt-0.5 text-xs text-white/70">{t(ui.footer.builtWith, locale)}</p>
+      </div>
+      <a
+        href="#main"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition-colors hover:text-white"
+      >
+        {t(ui.footer.backToTop, locale)}
+        <SkillIcons name="arrow-up" class="h-4 w-4" />
+      </a>
+    </div>
   </div>
 </footer>

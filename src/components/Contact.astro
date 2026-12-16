@@ -1,7 +1,8 @@
 ---
 import { site, type Locale } from '../data/site';
 import { t, ui } from '../data/content';
-import SectionHeading from './SectionHeading.astro';
+import SectionTitle from './SectionTitle.astro';
+import SkillIcons from './icons/SkillIcons.astro';
 
 interface Props {
   locale: Locale;
@@ -11,57 +12,50 @@ const { locale } = Astro.props;
 
 const links = [
   {
-    label: t(ui.contact.email, locale),
     href: `mailto:${site.email}`,
-    value: site.email,
+    label: t(ui.contact.email, locale),
+    icon: 'mail' as const,
   },
   {
-    label: t(ui.contact.linkedin, locale),
     href: site.linkedin,
-    value: 'linkedin.com/in/diego-override',
+    label: t(ui.contact.linkedin, locale),
+    icon: 'linkedin' as const,
     external: true,
   },
   {
-    label: t(ui.contact.github, locale),
     href: site.github,
-    value: 'github.com/diegooverride',
+    label: t(ui.contact.github, locale),
+    icon: 'github' as const,
     external: true,
-  },
-  {
-    label: t(ui.contact.phone, locale),
-    href: site.phoneHref,
-    value: site.phone,
   },
 ];
 ---
 
-<section
-  id="contact"
-  class="mx-auto max-w-5xl px-5 py-20 sm:px-6"
-  aria-labelledby="contact-heading"
->
-  <SectionHeading
-    id="contact-heading"
-    title={t(ui.contact.title, locale)}
-    subtitle={t(ui.contact.subtitle, locale)}
-  />
-  <ul class="grid gap-3 sm:grid-cols-2" role="list">
-    {
-      links.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            class="border-border bg-bg-elevated/60 hover:border-text-faint group block rounded-xl border p-5 transition-colors"
-            rel={link.external ? 'noopener noreferrer' : undefined}
-            target={link.external ? '_blank' : undefined}
-          >
-            <span class="text-text-faint text-xs tracking-wide uppercase">{link.label}</span>
-            <span class="text-text group-hover:text-text-muted mt-2 block text-base font-medium transition-colors">
-              {link.value}
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+<section id="contact" class="reveal" aria-labelledby="contact-heading">
+  <SectionTitle id="contact-heading" title={t(ui.contact.title, locale)} />
+  <div class="card-soft p-5">
+    <p class="text-sm leading-relaxed text-text-muted">{t(ui.contact.subtitle, locale)}</p>
+    <ul class="mt-4 flex flex-wrap gap-2" role="list">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-accent shadow-soft transition-colors hover:border-accent hover:bg-accent-soft"
+              aria-label={link.label}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              target={link.external ? '_blank' : undefined}
+            >
+              <SkillIcons name={link.icon} class="h-5 w-5" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 text-sm text-text">
+      <a class="font-medium text-accent hover:text-accent-hover" href={`mailto:${site.email}`}>
+        {site.email}
+      </a>
+    </p>
+  </div>
 </section>

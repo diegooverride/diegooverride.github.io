@@ -1,13 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#0a0a0b"/>
-  <rect width="1200" height="630" fill="url(#g)" opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#E8E7F3"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#g)"/>
   <defs>
-    <radialGradient id="g" cx="50%" cy="0%" r="70%">
-      <stop stop-color="#27272a" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#0a0a0b" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#673AB7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#E8E7F3" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <text x="96" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="96" font-weight="600" fill="#ececef">Diego</text>
-  <text x="96" y="360" font-family="ui-sans-serif, system-ui, sans-serif" font-size="36" fill="#a1a1aa">Software Engineer · Full Stack</text>
-  <text x="96" y="520" font-family="ui-monospace, monospace" font-size="24" fill="#71717a">diegooverride.github.io</text>
+  <rect x="72" y="140" width="72" height="72" rx="18" fill="#673AB7"/>
+  <text x="108" y="188" text-anchor="middle" fill="#fff" font-family="ui-sans-serif,system-ui" font-size="34" font-weight="700">DF</text>
+  <text x="172" y="180" fill="#2F2A3D" font-family="ui-sans-serif,system-ui" font-size="54" font-weight="700">Diego Fernandes</text>
+  <text x="172" y="240" fill="#673AB7" font-family="ui-sans-serif,system-ui" font-size="30" font-weight="600">Senior Software Engineer</text>
+  <text x="72" y="340" fill="#5C5670" font-family="ui-sans-serif,system-ui" font-size="28">Full Stack · Architecture · AI Engineering</text>
+  <text x="72" y="400" fill="#8A84A0" font-family="ui-sans-serif,system-ui" font-size="24">13+ years · São Paulo · diegooverride.github.io</text>
+  <rect x="72" y="470" width="220" height="56" rx="16" fill="#673AB7"/>
+  <text x="182" y="506" text-anchor="middle" fill="#fff" font-family="ui-sans-serif,system-ui" font-size="22" font-weight="600">Portfolio</text>
 </svg>

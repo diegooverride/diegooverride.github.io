@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../data/site';
 import { experience, t, ui } from '../data/content';
-import SectionHeading from './SectionHeading.astro';
+import SectionTitle from './SectionTitle.astro';
 
 interface Props {
   locale: Locale;
@@ -10,38 +10,32 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<section
-  id="experience"
-  class="mx-auto max-w-5xl px-5 py-20 sm:px-6"
-  aria-labelledby="experience-heading"
->
-  <SectionHeading
-    id="experience-heading"
-    title={t(ui.experience.title, locale)}
-    subtitle={t(ui.experience.subtitle, locale)}
-  />
-  <ol class="space-y-0">
+<section id="experience" class="reveal" aria-labelledby="experience-heading">
+  <SectionTitle id="experience-heading" title={t(ui.experience.title, locale)} />
+  <ol class="relative space-y-0 border-l-2 border-accent/25 pl-5">
     {
       experience.map((job) => (
-        <li class="border-border-subtle group relative border-l py-6 pl-6 first:pt-0 last:pb-0">
+        <li class="relative py-4 first:pt-0 last:pb-0">
           <span
-            class="bg-border group-hover:bg-text absolute top-7 -left-[5px] h-2.5 w-2.5 rounded-full transition-colors first:top-1"
+            class="absolute top-5 -left-[1.55rem] h-3 w-3 rounded-full border-2 border-accent bg-surface"
             aria-hidden="true"
           />
-          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h3 class="text-lg font-medium tracking-tight">
-              {t(job.role, locale)}
-              <span class="text-text-faint font-normal"> · </span>
-              <span class="text-text-muted">{job.company}</span>
-            </h3>
-            <p class="text-text-faint font-mono text-xs tracking-wide whitespace-nowrap sm:text-sm">
-              {t(job.period, locale)}
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h3 class="text-sm font-semibold text-text sm:text-base">
+                {t(job.role, locale)}
+                <span class="font-normal text-text-faint"> · </span>
+                <span class="font-medium text-accent">{job.company}</span>
+              </h3>
+              <p class="text-[11px] font-medium whitespace-nowrap text-text-faint sm:text-xs">
+                {t(job.period, locale)}
+              </p>
+            </div>
+            <p class="text-xs text-text-faint">{t(job.location, locale)}</p>
+            <p class="mt-2 text-sm leading-relaxed text-pretty text-text-muted">
+              {t(job.summary, locale)}
             </p>
           </div>
-          <p class="text-text-faint mt-1 text-sm">{t(job.location, locale)}</p>
-          <p class="text-text-muted mt-3 max-w-3xl text-base leading-relaxed text-pretty">
-            {t(job.summary, locale)}
-          </p>
         </li>
       ))
     }

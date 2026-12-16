@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { experience, projects, expertise, ui } from '../src/data/content';
+import { experience, projects, expertise, focusItems, ui } from '../src/data/content';
 import { site } from '../src/data/site';
 
 describe('portfolio content smoke', () => {
@@ -34,15 +34,27 @@ describe('portfolio content smoke', () => {
   });
 
   it('keeps expertise groups non-empty', () => {
-    expect(expertise.length).toBeGreaterThanOrEqual(4);
+    expect(expertise.length).toBe(6);
     for (const group of expertise) {
       expect(group.items.length).toBeGreaterThan(0);
     }
   });
 
+  it('keeps focus items honest about status', () => {
+    expect(focusItems).toHaveLength(3);
+    expect(focusItems[0]?.tone).toBe('progress');
+    expect(focusItems.slice(1).every((item) => item.tone === 'planned')).toBe(true);
+  });
+
   it('provides EN and PT UI strings', () => {
-    expect(ui.hero.headline.en.length).toBeGreaterThan(10);
-    expect(ui.hero.headline.pt.length).toBeGreaterThan(10);
+    expect(ui.hero.greeting.en.length).toBeGreaterThan(3);
+    expect(ui.hero.greeting.pt.length).toBeGreaterThan(3);
+    expect(ui.nav.home.en).toBe('Home');
+    expect(ui.nav.home.pt).toBe('Início');
+  });
+
+  it('does not expose a Blog nav item until content exists', () => {
+    expect(Object.keys(ui.nav)).not.toContain('blog');
   });
 });
 

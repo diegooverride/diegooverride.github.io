@@ -1,0 +1,33 @@
+---
+import type { Locale } from '../data/site';
+import { expertise, t, ui } from '../data/content';
+import SectionTitle from './SectionTitle.astro';
+import SkillIcons from './icons/SkillIcons.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section id="expertise" class="reveal" aria-labelledby="expertise-heading">
+  <SectionTitle id="expertise-heading" title={t(ui.expertise.title, locale)} />
+  <ul class="grid gap-3 sm:grid-cols-2" role="list">
+    {
+      expertise.map((group) => (
+        <li class="card-soft p-4">
+          <div class="mb-2 flex items-center gap-2 text-accent">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/25 bg-accent-soft">
+              <SkillIcons name={group.icon} class="h-4 w-4" />
+            </span>
+            <h3 class="text-sm font-semibold text-text">{t(group.title, locale)}</h3>
+          </div>
+          <p class="text-xs leading-relaxed text-text-muted sm:text-sm">
+            {group.items.join(' · ')}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

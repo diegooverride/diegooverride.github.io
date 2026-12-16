@@ -1,9 +1,10 @@
 export const site = {
   name: 'Diego Fernandes de Oliveira',
   shortName: 'Diego',
+  brandLine: 'Diego Fernandes',
   title: {
-    en: 'Diego — Software Engineer',
-    pt: 'Diego — Engenheiro de Software',
+    en: 'Diego Fernandes — Senior Software Engineer',
+    pt: 'Diego Fernandes — Senior Software Engineer',
   },
   description: {
     en: 'Full stack software engineer with 13+ years building and evolving digital products. Based in São Paulo, Brazil.',

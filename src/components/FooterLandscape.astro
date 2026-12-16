@@ -11,22 +11,49 @@ interface Props {
 const { locale } = Astro.props;
 const alt = t(ui.landscape.label, locale);
 
-// Intrinsic size of the committed WebP (2× nearest-neighbor from 1024×341 source)
+/**
+ * Intrinsic size of the committed WebP (2× nearest-neighbor from 1024×341 source).
+ * Current ratio ≈ 3:1. Layout is ready for a future 5:1 panorama (~2560×512):
+ * only update these constants when the asset is replaced — the clamped cover box
+ * keeps proportions without stretch/squash on any viewport.
+ */
 const width = 2048;
 const height = 682;
 ---
 
-<figure class="footer-landscape m-0 w-full overflow-hidden bg-footer-bar">
+<figure
+  class="footer-landscape m-0 w-full overflow-hidden bg-footer-bar"
+  data-panorama-ready="5:1"
+>
   <Image
     src={footerLandscape}
     alt={alt}
     width={width}
     height={height}
-    widths={[640, 960, 1280, 1600, 2048]}
+    widths={[640, 960, 1280, 1600, 2048, 2560]}
     sizes="100vw"
+    quality={95}
     loading="lazy"
     decoding="async"
-    class="mx-auto block h-auto w-full"
-    style="image-rendering: pixelated;"
+    class="footer-landscape__img"
   />
 </figure>
+
+<style>
+  .footer-landscape {
+    /* Full-bleed band: grows with viewport, capped on ultrawide */
+    height: clamp(140px, 14vw + 72px, 420px);
+    max-height: 420px;
+  }
+
+  .footer-landscape__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    /* Crisp pixel art; avoid soft resampling when upscaled */
+    image-rendering: -moz-crisp-edges;
+    image-rendering: pixelated;
+  }
+</style>

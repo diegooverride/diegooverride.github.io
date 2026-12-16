@@ -8,61 +8,71 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-
-const links = [
-  {
-    href: `mailto:${site.email}`,
-    label: t(ui.contact.email, locale),
-    icon: 'mail' as const,
-  },
-  {
-    href: site.linkedin,
-    label: t(ui.contact.linkedin, locale),
-    icon: 'linkedin' as const,
-    external: true,
-  },
-  {
-    href: site.github,
-    label: t(ui.contact.github, locale),
-    icon: 'github' as const,
-    external: true,
-  },
-];
 ---
 
-<section id="contact" class="reveal pb-2" aria-labelledby="contact-heading">
-  <div class="mx-auto max-w-3xl text-center">
+<section id="contact" class="relative bg-hero reveal" aria-labelledby="contact-heading">
+  <!-- Discrete pixel flag (journey motif, low opacity) -->
+  <svg
+    class="pointer-events-none absolute top-6 right-[max(1rem,calc((100%-var(--container-page))/2+1rem))] hidden h-10 w-10 opacity-[0.22] sm:block"
+    viewBox="0 0 32 32"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+  >
+    <rect x="6" y="4" width="2" height="24" fill="#a89acd" />
+    <rect x="8" y="5" width="14" height="10" fill="#c5acef" />
+    <rect x="10" y="7" width="6" height="6" fill="#f4effb" />
+    <rect x="11" y="9" width="4" height="2" fill="#f4bb72" />
+  </svg>
+
+  <div class="page-shell py-14 text-center sm:py-16 lg:py-20">
     <h2
       id="contact-heading"
-      class="font-display text-2xl font-semibold tracking-tight text-text sm:text-3xl lg:text-[2rem] lg:leading-snug"
+      class="mx-auto max-w-3xl font-display text-2xl font-semibold tracking-tight text-hero-text sm:text-3xl lg:text-[2.15rem] lg:leading-snug"
     >
       {t(ui.contact.title, locale)}
     </h2>
-    <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-text-muted sm:text-base">
+    <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-hero-muted sm:text-base">
       {t(ui.contact.subtitle, locale)}
     </p>
 
-    <ul class="mt-7 flex flex-wrap items-center justify-center gap-3" role="list">
-      {
-        links.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              class="btn-outline"
-              aria-label={link.label}
-              rel={link.external ? 'noopener noreferrer' : undefined}
-              target={link.external ? '_blank' : undefined}
-            >
-              <SkillIcons name={link.icon} class="h-4 w-4" />
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
+    <ul class="mt-8 flex flex-wrap items-center justify-center gap-3" role="list">
+      <li>
+        <a href={`mailto:${site.email}`} class="btn-hero-primary" aria-label={t(ui.contact.email, locale)}>
+          <SkillIcons name="mail" class="h-4 w-4" />
+          {t(ui.contact.email, locale)}
+        </a>
+      </li>
+      <li>
+        <a
+          href={site.linkedin}
+          class="btn-hero-secondary"
+          aria-label={t(ui.contact.linkedin, locale)}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <SkillIcons name="linkedin" class="h-4 w-4" />
+          {t(ui.contact.linkedin, locale)}
+        </a>
+      </li>
+      <li>
+        <a
+          href={site.github}
+          class="btn-hero-secondary"
+          aria-label={t(ui.contact.github, locale)}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <SkillIcons name="github" class="h-4 w-4" />
+          {t(ui.contact.github, locale)}
+        </a>
+      </li>
     </ul>
 
-    <p class="mt-5 text-sm text-text">
-      <a class="font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline" href={`mailto:${site.email}`}>
+    <p class="mt-5 text-sm">
+      <a
+        class="font-medium text-hero-highlight underline-offset-4 transition-colors hover:text-amber hover:underline"
+        href={`mailto:${site.email}`}
+      >
         {site.email}
       </a>
     </p>

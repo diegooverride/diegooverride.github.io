@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../data/site';
 import { focusItems, t, ui } from '../data/content';
+import SectionTitle from './SectionTitle.astro';
 
 interface Props {
   locale: Locale;
@@ -8,48 +9,25 @@ interface Props {
 
 const { locale } = Astro.props;
 
-const icons = {
-  ai: `<svg viewBox="0 0 32 32" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="32" height="32" fill="#ebe6f5"/><rect x="12" y="4" width="8" height="4" fill="#a89acd"/><rect x="8" y="8" width="16" height="16" fill="#6540a4"/><rect x="12" y="12" width="8" height="8" fill="#efedf6"/><rect x="14" y="14" width="4" height="4" fill="#29263b"/><rect x="10" y="24" width="4" height="4" fill="#51536b"/><rect x="18" y="24" width="4" height="4" fill="#51536b"/></svg>`,
-  distributed: `<svg viewBox="0 0 32 32" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="32" height="32" fill="#efedf6"/><rect x="4" y="4" width="8" height="8" fill="#6540a4"/><rect x="20" y="4" width="8" height="8" fill="#6540a4"/><rect x="12" y="20" width="8" height="8" fill="#51536b"/><rect x="8" y="8" width="2" height="14" fill="#a89acd"/><rect x="22" y="8" width="2" height="8" fill="#a89acd"/><rect x="10" y="14" width="12" height="2" fill="#a89acd"/></svg>`,
-  dotnet: `<svg viewBox="0 0 32 32" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="32" height="32" fill="#ebe6f5"/><rect x="10" y="6" width="12" height="12" fill="#a89acd"/><rect x="6" y="10" width="4" height="4" fill="#6540a4"/><rect x="22" y="10" width="4" height="4" fill="#6540a4"/><rect x="10" y="18" width="4" height="4" fill="#6540a4"/><rect x="18" y="18" width="4" height="4" fill="#6540a4"/><rect x="14" y="22" width="4" height="4" fill="#51536b"/></svg>`,
-} as const;
-
-const flagIcon = `<svg viewBox="0 0 32 32" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="4" width="2" height="24" fill="#443478"/><rect x="8" y="5" width="14" height="10" fill="#6540a4"/><rect x="10" y="7" width="6" height="6" fill="#efedf6"/><rect x="11" y="9" width="4" height="2" fill="#6540a4"/></svg>`;
+const aiIcon = `<svg viewBox="0 0 32 32" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="32" height="32" fill="#302343"/><rect x="12" y="4" width="8" height="4" fill="#a89acd"/><rect x="8" y="8" width="16" height="16" fill="#c5acef"/><rect x="12" y="12" width="8" height="8" fill="#302343"/><rect x="14" y="14" width="4" height="4" fill="#f4bb72"/><rect x="10" y="24" width="4" height="4" fill="#d5cce4"/><rect x="18" y="24" width="4" height="4" fill="#d5cce4"/></svg>`;
 ---
 
-<section class="reveal" aria-labelledby="focus-heading">
-  <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-    <h2
-      id="focus-heading"
-      class="section-bar m-0 flex items-center gap-2 text-lg font-semibold tracking-tight text-text sm:text-xl"
-    >
-      <span class="inline-flex" set:html={flagIcon} />
-      {t(ui.focus.title, locale)}
-    </h2>
-  </div>
+<section id="cpd" class="reveal" aria-labelledby="focus-heading">
+  <SectionTitle id="focus-heading" title={t(ui.focus.title, locale)} />
   <ul class="space-y-3" role="list">
     {
       focusItems.map((item) => (
-        <li class="card-soft p-4">
+        <li class="rounded-[var(--radius-card)] border border-border/80 bg-bg-soft/60 p-4 sm:p-5">
           <div class="flex items-start gap-3">
-            <span class="shrink-0" set:html={icons[item.icon]} />
+            <span class="shrink-0" set:html={aiIcon} />
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-sm font-semibold text-text">{t(item.title, locale)}</h3>
-                <span
-                  class:list={[
-                    'rounded-[var(--radius-pill)] px-2.5 py-0.5 text-[11px] font-medium',
-                    item.tone === 'progress'
-                      ? 'bg-accent-soft-bg text-accent'
-                      : 'bg-surface-muted text-text-muted border border-border',
-                  ]}
-                >
+                <h3 class="text-sm font-semibold text-text sm:text-base">{t(item.title, locale)}</h3>
+                <span class="rounded-[var(--radius-pill)] bg-accent-soft-bg px-2.5 py-0.5 text-[11px] font-medium text-accent">
                   {t(item.status, locale)}
                 </span>
               </div>
-              <p class="mt-1.5 text-sm leading-relaxed text-text-muted">
-                {t(item.description, locale)}
-              </p>
+              <p class="mt-2 text-sm leading-relaxed text-text-muted">{t(item.description, locale)}</p>
             </div>
           </div>
         </li>

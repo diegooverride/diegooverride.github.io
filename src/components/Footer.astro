@@ -12,10 +12,10 @@ const { locale } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-4 sm:mt-6">
-  <!-- Soft, short blend contact → journey bar (no heavy top shadow) -->
+<footer>
+  <!-- Soft hero → journey bar (contact already dark; keep blend light) -->
   <div
-    class="h-5 w-full bg-gradient-to-b from-transparent to-[#281d40]/40 sm:h-6"
+    class="h-3 w-full bg-gradient-to-b from-hero to-footer-bar sm:h-4"
     aria-hidden="true"
   >
   </div>

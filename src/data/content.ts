@@ -48,7 +48,7 @@ export type FocusItem = {
   description: Record<Locale, string>;
   status: Record<Locale, string>;
   tone: 'progress' | 'planned';
-  icon: 'ai' | 'distributed' | 'dotnet';
+  icon: 'ai';
 };
 
 export type StatItem = {
@@ -132,7 +132,10 @@ export const ui = {
     status: { en: 'Completed', pt: 'Concluído' },
   },
   focus: {
-    title: { en: 'Next Chapter', pt: 'Próximos desafios' },
+    title: {
+      en: 'Continuous Professional Development',
+      pt: 'Desenvolvimento profissional contínuo',
+    },
   },
   landscape: {
     label: {
@@ -294,32 +297,12 @@ export const focusItems: FocusItem[] = [
   {
     title: { en: 'AI Engineering', pt: 'Engenharia de IA' },
     description: {
-      en: 'Deepening expertise in LLMs, RAG, embeddings, agents, and automated evaluations — distinct from day-to-day AI-assisted engineering practice.',
-      pt: 'Aprofundamento em LLMs, RAG, embeddings, agentes e avaliações automatizadas — separado da prática cotidiana de engenharia assistida por IA.',
+      en: 'LLMs, RAG, embeddings, agents, and automated evaluations — deepening beyond day-to-day AI-assisted engineering practice.',
+      pt: 'LLMs, RAG, embeddings, agentes e avaliações automatizadas — aprofundamento além da prática cotidiana de engenharia assistida por IA.',
     },
-    status: { en: 'Deepening expertise', pt: 'Em aprofundamento' },
+    status: { en: 'In progress', pt: 'Em aprofundamento' },
     tone: 'progress',
     icon: 'ai',
-  },
-  {
-    title: { en: 'Distributed systems', pt: 'Sistemas distribuídos' },
-    description: {
-      en: 'Going deeper on event-driven architecture, messaging, resilience, and observability.',
-      pt: 'Aprofundar arquitetura orientada a eventos, mensageria, resiliência e observabilidade.',
-    },
-    status: { en: 'Planned', pt: 'Planejado' },
-    tone: 'planned',
-    icon: 'distributed',
-  },
-  {
-    title: { en: 'C# and .NET', pt: 'C# e .NET' },
-    description: {
-      en: 'Expanding existing C# experience into modern architectures and distributed .NET solutions.',
-      pt: 'Expandir a experiência atual em C# para arquiteturas modernas e soluções distribuídas em .NET.',
-    },
-    status: { en: 'Planned', pt: 'Planejado' },
-    tone: 'planned',
-    icon: 'dotnet',
   },
 ];
 

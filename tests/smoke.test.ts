@@ -71,16 +71,19 @@ describe('portfolio content smoke', () => {
     expect(ui.hero.subMore.en.toLowerCase()).toContain('end-to-end');
     const focusAi = focusItems[0];
     expect(focusAi?.title.en).toBe('AI Engineering');
-    expect(focusAi?.status.en).toBe('Deepening expertise');
+    expect(focusAi?.status.en).toBe('In progress');
     expect(focusAi?.status.pt).toBe('Em aprofundamento');
     const blob = `${focusAi?.description.en} ${focusAi?.description.pt}`.toLowerCase();
     expect(blob).not.toMatch(/iniciante|básico|em evolução|growing|beginner/);
   });
 
-  it('keeps focus items honest about status', () => {
-    expect(focusItems).toHaveLength(3);
+  it('keeps CPD focused on AI Engineering only', () => {
+    expect(focusItems).toHaveLength(1);
     expect(focusItems[0]?.tone).toBe('progress');
-    expect(focusItems.slice(1).every((item) => item.tone === 'planned')).toBe(true);
+    expect(ui.focus.title.en).toBe('Continuous Professional Development');
+    expect(ui.focus.title.pt).toBe('Desenvolvimento profissional contínuo');
+    expect(expertise.some((g) => g.items.includes('C#'))).toBe(true);
+    expect(expertise.some((g) => g.title.en === 'Messaging')).toBe(true);
   });
 
   it('uses the approved contact headline', () => {

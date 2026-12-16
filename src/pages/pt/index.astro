@@ -17,16 +17,16 @@ const locale = 'pt' as const;
   <div class="page-shell space-y-12 py-10 sm:py-12 lg:space-y-14 lg:py-14">
     <div class="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
       <Experience locale={locale} />
-      <div class="space-y-10">
-        <Skills locale={locale} />
-        <Education locale={locale} />
-      </div>
+      <Skills locale={locale} />
     </div>
 
     <Projects locale={locale} />
 
-    <FocusEvolution locale={locale} />
-
-    <Contact locale={locale} />
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
+      <Education locale={locale} />
+      <FocusEvolution locale={locale} />
+    </div>
   </div>
+
+  <Contact locale={locale} />
 </BaseLayout>

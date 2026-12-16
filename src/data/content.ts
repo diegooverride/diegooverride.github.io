@@ -71,7 +71,6 @@ export const ui = {
   brandRole: { en: 'Senior Software Engineer', pt: 'Senior Software Engineer' },
   hero: {
     greeting: { en: 'Hello, I am', pt: 'Olá, eu sou' },
-    badge: { en: 'Senior Software Engineer', pt: 'Senior Software Engineer' },
     roles: {
       en: 'Full Stack · Software Architecture · AI-assisted Engineering',
       pt: 'Full Stack · Arquitetura de Software · Desenvolvimento assistido por IA',
